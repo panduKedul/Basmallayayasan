@@ -1,0 +1,9 @@
+# Netlify membangun situs dari subfolder web/. Setiap push ke branch main memicu build dan deploy ulang.
+[build]
+  base = "web"
+  command = "npm ci && npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--no-fund --no-audit"

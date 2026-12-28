@@ -1,6 +1,6 @@
 # PRD: Yayasan Basmalla, Modul Ilmu Waris (Faraidh)
 
-Versi 0.1 (draf kerja) | 2026-12-28 | Penyusun: Pandu + Claude
+Versi 0.2 (draf kerja, menggantikan v0.1) | 2026-12-28 | Penyusun: Pandu + Claude
 Status: **draf untuk ditinjau tim lain.** Isi fiqih wajib ditinjau ustadz/ulama sebelum tayang.
 
 ## 1. Maksud dan alasan
@@ -84,16 +84,17 @@ Harta bersih awal, hutang, biaya jenazah, wasiat, persen harta bersama (opsional
 
 ### 7.2 Aturan yang bisa dipilih
 - **A. Syafi'i klasik**: sisa setelah furudh tanpa ashabah masuk Baitul Mal (tanpa radd).
-- **B. Syafi'i dengan radd (seperti KHI Pasal 193)**: ada radd ke ahli waris furudh **selain suami/istri**.
+- **B. Syafi'i dengan KHI**: radd ke ahli waris furudh selain suami/istri (Pasal 193), ayah 1/3 bila tanpa anak (Pasal 177), cucu sebagai ahli waris pengganti (Pasal 185), dan kolom wasiat wajibah anak/orang tua angkat (Pasal 209, total dengan wasiat maks 1/3).
 - Kedua aturan: 'aul bila jumlah bagian lebih dari 1 (KHI Pasal 192).
-- **Koreksi 2026-12-28:** opsi B semula dinamai "KHI". Itu menyesatkan, karena KHI juga berbeda dari Syafi'i klasik pada Pasal 177 (bagian ayah) dan Pasal 185 (ahli waris pengganti), dan keduanya **belum** dihitung. Nama opsi B diganti, dan batasnya ditulis di halaman kalkulator dan bab "Waris di Indonesia dan KHI". Rencana versi berikutnya: opsi C "KHI penuh" setelah tim ulama/praktisi hukum menyetujui tafsir Pasal 177 dan 185.
+- Asumsi Pasal 185: satu garis anak laki-laki dan satu garis anak perempuan yang wafat lebih dulu; Pasal 173 (penghalang) tidak otomatis.
+- Perubahan dari v0.1: opsi B dulu hanya radd dan bernama menyesatkan; kini mencakup Pasal 177, 185, 193, 209. Tafsir Pasal 177 dan 185 tetap perlu disahkan ulama/praktisi hukum sebelum rilis publik.
 
 ### 7.3 Keluaran
 Tabel ahli waris: bagian pecahan, penghalang bila ada, nominal. Langkah hitung bernomor. Daftar asumsi. Peringatan.
 
-### 7.4 Cakupan versi 0.1 dan batasnya
+### 7.4 Cakupan dan batasnya
 Dihitung: pasangan, anak, cucu dari anak laki-laki, ayah, ibu, kakek, nenek (dari ibu dan dari ayah), saudara kandung/seayah/seibu, keponakan, paman, sepupu (ashabah jauh). Kasus khusus: gharrawain, akdariyah, 'aul, radd, kakek bersama saudara (metode Zaid bin Tsabit).
-**Tidak dihitung, ditandai "konsultasikan"**: dzawil arham, budak dan wala', janin, orang hilang, meninggal bersamaan, pasangan lebih dari satu kelompok kasus gabungan di luar daftar di atas, wasiat wajibah, takharuj.
+**Tidak dihitung, ditandai "konsultasikan"**: dzawil arham, budak dan wala', janin, orang hilang, meninggal bersamaan, kasus gabungan di luar daftar di atas, takharuj, dan banyak anak yang wafat lebih dulu per garis (Pasal 185).
 
 ### 7.5 Jaminan mutu
 Hitungan memakai pecahan eksak (bukan desimal). Jumlah bagian selalu dicek = 1. Kasus uji diambil dari buku faraidh. Tim ulama mengesahkan kasus uji sebelum rilis.
@@ -159,9 +160,43 @@ Rincian: Astro, TypeScript, kalkulator sebagai modul murni yang diuji Vitest, hu
 | Situs 4 halaman (Beranda, Materi, Jadwal, Kalkulator), terang/gelap, responsif | Selesai, diuji di 375 dan 1280 px |
 | 14 bab materi, 4 tingkat | Draf, **menunggu tinjauan ustadz** |
 | 12 Tanya Jawab | Draf, menunggu tinjauan ustadz |
-| Kalkulator | Selesai; 31 uji lolos; belum disahkan ulama |
+| Kalkulator | Selesai; 38 uji lolos; KHI Pasal 177/185/193/209 dihitung; belum disahkan ulama |
 | Jadwal | Kerangka dengan **2 data contoh berlabel**; isi nyata dari tim |
 | Uji keamanan sendiri | Selesai (lihat `UJI-KEAMANAN.md`) |
 | Uji Strix | **Belum**: Docker belum menyala dan perlu kunci API LLM dari Pandu |
 | Audit skill/plugin | Selesai (lihat `AUDIT-SKILL.md`) |
-| Hosting dan domain | Belum |
+| Repositori GitHub | Selesai: `panduKedul/Basmallayayasan`, branch `main` |
+| Hosting Netlify + auto-deploy | `netlify.toml` siap; sambungan repo di dasbor Netlify perlu dicek (lihat §15) |
+
+## 15. Alur kerja Git dan deploy otomatis
+
+### 15.1 Sasaran
+Setiap perubahan yang di-push ke `main` di GitHub otomatis membangun dan menayangkan ulang situs **https://yayasanbasmalla.netlify.app**, tanpa langkah unggah manual.
+
+### 15.2 Alur
+1. `git pull` dari `main` sebelum mulai bekerja (menghindari tabrakan dengan perubahan tim lain).
+2. Ubah isi (Markdown, JSON, kode), jalankan `npm test` dan `npm run build` di `web/` bila menyentuh kode.
+3. `git add -A`, `git commit`, `git push origin main`.
+4. Netlify menerima webhook GitHub, menjalankan `npm ci && npm test && npm run build` di `web/`, lalu menayangkan `web/dist`.
+5. Bila uji atau build gagal, **deploy dibatalkan** dan versi lama tetap tayang. Log ada di dasbor Netlify, tab Deploys.
+
+### 15.3 Konfigurasi (di repo)
+- `netlify.toml`: `base = web`, perintah build, folder terbit `dist`, `NODE_VERSION = 22`.
+- `web/public/_headers`: header keamanan (CSP ketat, HSTS, dsb.) ikut terbit ke `dist` dan dibaca Netlify.
+- `web/astro.config.mjs`: `site = https://yayasanbasmalla.netlify.app`.
+
+### 15.4 Langkah satu kali di Netlify (dilakukan Pandu, perlu login)
+1. Dasbor Netlify > Add new site > Import an existing project > GitHub > pilih `panduKedul/Basmallayayasan`.
+2. Branch to deploy: `main`. Pengaturan build diambil dari `netlify.toml`.
+3. Site configuration > Change site name: `yayasanbasmalla`.
+4. Pastikan Build hooks/Auto publishing aktif (bawaan).
+
+### 15.5 Aturan dan batas
+- Hanya branch `main` yang terbit ke produksi. Bila memakai branch lain, Netlify membuat pratinjau (deploy preview) dan tidak menimpa situs utama.
+- Jangan commit rahasia (kunci API, token). `.env` sudah di `.gitignore`.
+- Isi fiqih baru wajib berstatus "draf" sampai ustadz meninjau; auto-deploy tidak menggantikan tinjauan.
+- Pengujian visual (`web/scripts/uji-visual.mjs`) dijalankan manual lokal, belum ada di jalur deploy.
+- Rencana: tambah GitHub Action untuk uji visual dan `npm audit` pada pull request.
+
+### 15.6 Pemeriksaan setelah deploy
+Buka beranda, `/materi/`, `/jadwal/`, `/kalkulator/`; hitung satu kasus contoh; cek header keamanan (`curl -I`) dan tampilan di HP 375 px.

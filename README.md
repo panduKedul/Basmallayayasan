@@ -2,7 +2,7 @@
 
 Website pembelajaran fiqih. Modul pertama: waris (faraidh).
 
-- `docs/PRD-Yayasan-Basmalla-Waris-v0.1.md`: kebutuhan produk
+- `docs/PRD-Yayasan-Basmalla-Waris-v0.2.md`: kebutuhan produk
 - `docs/CATATAN-SUMBER.md`: asal isi dan apa yang belum diverifikasi
 - `docs/AUDIT-SKILL.md`: audit skill dan plugin
 - `docs/UJI-KEAMANAN.md`: uji keamanan dan cara menjalankan Strix
