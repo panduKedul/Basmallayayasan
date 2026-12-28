@@ -19,7 +19,7 @@ const hanyaInduk = {
 // Situs statis: tanpa server dan tanpa basis data, sehingga tidak ada masukan pengguna yang disimpan.
 // Skrip dan gaya dipisah ke berkas luar agar Content-Security-Policy bisa ketat (tanpa 'unsafe-inline').
 export default defineConfig({
-  site: induk ? 'https://yayasanbasmalla.netlify.app' : 'https://basmallawaris.netlify.app',
+  site: induk ? 'https://basmallacenter.netlify.app' : 'https://basmallawaris.netlify.app',
   integrations: [hanyaInduk],
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'never' },

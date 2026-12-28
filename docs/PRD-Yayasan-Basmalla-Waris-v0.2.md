@@ -171,7 +171,7 @@ Rincian: Astro, TypeScript, kalkulator sebagai modul murni yang diuji Vitest, hu
 ## 15. Alur kerja Git dan deploy otomatis
 
 ### 15.1 Sasaran
-Setiap perubahan yang di-push ke `main` di GitHub otomatis membangun dan menayangkan ulang situs **https://yayasanbasmalla.netlify.app**, tanpa langkah unggah manual.
+Setiap perubahan yang di-push ke `main` di GitHub otomatis membangun dan menayangkan ulang situs **https://basmallacenter.netlify.app**, tanpa langkah unggah manual.
 
 ### 15.2 Alur
 1. `git pull` dari `main` sebelum mulai bekerja (menghindari tabrakan dengan perubahan tim lain).
@@ -183,7 +183,7 @@ Setiap perubahan yang di-push ke `main` di GitHub otomatis membangun dan menayan
 ### 15.3 Konfigurasi (di repo)
 - `netlify.toml`: `base = web`, perintah build, folder terbit `dist`, `NODE_VERSION = 22`.
 - `web/public/_headers`: header keamanan (CSP ketat, HSTS, dsb.) ikut terbit ke `dist` dan dibaca Netlify.
-- `web/astro.config.mjs`: `site = https://yayasanbasmalla.netlify.app`.
+- `web/astro.config.mjs`: `site = https://basmallacenter.netlify.app`.
 
 ### 15.4 Langkah satu kali di Netlify (dilakukan Pandu, perlu login)
 1. Dasbor Netlify > Add new site > Import an existing project > GitHub > pilih `panduKedul/Basmallayayasan`.
@@ -204,7 +204,7 @@ Buka beranda, `/materi/`, `/jadwal/`, `/kalkulator/`; hitung satu kasus contoh; 
 ## 16. Dua situs dari satu repositori
 
 - `basmallawaris.netlify.app`: modul Ilmu Waris (mode `waris`, bawaan, tanpa variabel apa pun).
-- `yayasanbasmalla.netlify.app`: halaman induk yayasan dengan kartu modul (mode `induk`): variabel lingkungan `PUBLIC_MODUL=induk` di Site configuration > Environment variables.
+- `basmallacenter.netlify.app`: halaman induk yayasan dengan kartu modul (mode `induk`): variabel lingkungan `PUBLIC_MODUL=induk` di Site configuration > Environment variables.
 - Kedua situs memakai repo `panduKedul/Basmallayayasan` branch `main` dan `netlify.toml` yang sama; satu push membangun keduanya.
 - Mode induk hanya menerbitkan beranda (folder materi, jadwal, kalkulator, latihan dibuang saat build, lihat `web/astro.config.mjs`).
 - Alamat modul diatur di `web/src/data/situs.ts`. Modul baru: tambah situs Netlify baru, kartu di `BerandaInduk.astro`.
