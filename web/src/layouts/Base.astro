@@ -5,8 +5,10 @@ import '@fontsource/amiri/700.css';
 import '../styles/global.css';
 import '../styles/gerak.css';
 import '../styles/situs.css';
+import '../styles/ornamen.css';
 import { MODUL, URL_WARIS, URL_INDUK } from '../data/situs';
 import Footer from '../components/Footer.astro';
+import Ornamen from '../components/Ornamen.astro';
 
 interface Props {
   title: string;
@@ -76,6 +78,7 @@ const judul = title.includes('Basmalla Center') ? title : `${title} | Basmalla C
     <script is:inline src="/theme-init.js"></script>
   </head>
   <body>
+    <Ornamen />
     <a class="skip" href="#isi">Lewati ke isi</a>
     <header class="site-header">
       <div class="container bar">
@@ -110,6 +113,7 @@ const judul = title.includes('Basmalla Center') ? title : `${title} | Basmalla C
     <Footer />
     <script>
       import '../scripts/tema';
+      import '../scripts/ornamen';
     </script>
   </body>
 </html>

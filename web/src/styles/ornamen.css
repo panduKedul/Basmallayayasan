@@ -1,0 +1,330 @@
+/* Ornamen latar. Warna per tema lewat variabel; gerak hanya transform dan opacity agar ringan. */
+
+:root {
+  --orn-pola: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%232f6b4f' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='26' y='26' width='44' height='44'/%3E%3Crect x='26' y='26' width='44' height='44' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='12'/%3E%3Cpath d='M0 0l9 9M96 0l-9 9M0 96l9-9M96 96l-9-9'/%3E%3C/svg%3E");
+  --orn-pembatas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='24' viewBox='0 0 320 24' fill='none' stroke='%232f6b4f' stroke-opacity='.45' stroke-width='1.4'%3E%3Cpath d='M0 12h122M198 12h122'/%3E%3Cpath d='M160 2l7 10-7 10-7-10z' fill='%23e9c766' fill-opacity='.9' stroke='none'/%3E%3Ccircle cx='140' cy='12' r='2.5' fill='%232f6b4f' fill-opacity='.5' stroke='none'/%3E%3Ccircle cx='180' cy='12' r='2.5' fill='%232f6b4f' fill-opacity='.5' stroke='none'/%3E%3C/svg%3E");
+  --orn-sudut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='-45 -45 90 90' fill='none' stroke='%232f6b4f' stroke-opacity='.4' stroke-width='1.3'%3E%3Crect x='-26' y='-26' width='52' height='52'/%3E%3Crect x='-26' y='-26' width='52' height='52' transform='rotate(45)'/%3E%3Ccircle r='14'/%3E%3C/svg%3E");
+  --orn-tepi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 14L10 4l10 10 10-10 10 10' fill='none' stroke='%232f6b4f' stroke-opacity='.35' stroke-width='1.3'/%3E%3Cpath d='M20 0l3 4-3 4-3-4z' fill='%23e9c766'/%3E%3C/svg%3E");
+  --orn-aura-1: rgb(47 107 79 / 16%);
+  --orn-aura-2: rgb(233 199 102 / 20%);
+  --orn-aura-3: rgb(79 143 176 / 10%);
+  --orn-bintang: #d6a93a;
+  --orn-bintang-op: 0.5;
+  --orn-bulan-op: 0.3;
+  --orn-lampion: #8a6a00;
+  --orn-api: #f0b429;
+  --orn-kaca: rgb(233 199 102 / 22%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='terang']) {
+    --orn-pola: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%237cc7a0' stroke-opacity='.2' stroke-width='1.2'%3E%3Crect x='26' y='26' width='44' height='44'/%3E%3Crect x='26' y='26' width='44' height='44' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='12'/%3E%3Cpath d='M0 0l9 9M96 0l-9 9M0 96l9-9M96 96l-9-9'/%3E%3C/svg%3E");
+    --orn-pembatas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='24' viewBox='0 0 320 24' fill='none' stroke='%237cc7a0' stroke-opacity='.5' stroke-width='1.4'%3E%3Cpath d='M0 12h122M198 12h122'/%3E%3Cpath d='M160 2l7 10-7 10-7-10z' fill='%23e8cc7a' stroke='none'/%3E%3Ccircle cx='140' cy='12' r='2.5' fill='%237cc7a0' fill-opacity='.6' stroke='none'/%3E%3Ccircle cx='180' cy='12' r='2.5' fill='%237cc7a0' fill-opacity='.6' stroke='none'/%3E%3C/svg%3E");
+    --orn-sudut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='-45 -45 90 90' fill='none' stroke='%237cc7a0' stroke-opacity='.45' stroke-width='1.3'%3E%3Crect x='-26' y='-26' width='52' height='52'/%3E%3Crect x='-26' y='-26' width='52' height='52' transform='rotate(45)'/%3E%3Ccircle r='14'/%3E%3C/svg%3E");
+    --orn-tepi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 14L10 4l10 10 10-10 10 10' fill='none' stroke='%237cc7a0' stroke-opacity='.4' stroke-width='1.3'/%3E%3Cpath d='M20 0l3 4-3 4-3-4z' fill='%23e8cc7a'/%3E%3C/svg%3E");
+    --orn-aura-1: rgb(40 150 110 / 26%);
+    --orn-aura-2: rgb(232 204 122 / 15%);
+    --orn-aura-3: rgb(90 120 220 / 18%);
+    --orn-bintang: #fff6d6;
+    --orn-bintang-op: 0.95;
+    --orn-bulan-op: 0.95;
+    --orn-lampion: #c9a64a;
+    --orn-api: #ffcf5a;
+    --orn-kaca: rgb(255 200 90 / 30%);
+  }
+}
+
+:root[data-tema='gelap'] {
+  --orn-pola: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%237cc7a0' stroke-opacity='.2' stroke-width='1.2'%3E%3Crect x='26' y='26' width='44' height='44'/%3E%3Crect x='26' y='26' width='44' height='44' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='12'/%3E%3Cpath d='M0 0l9 9M96 0l-9 9M0 96l9-9M96 96l-9-9'/%3E%3C/svg%3E");
+  --orn-pembatas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='24' viewBox='0 0 320 24' fill='none' stroke='%237cc7a0' stroke-opacity='.5' stroke-width='1.4'%3E%3Cpath d='M0 12h122M198 12h122'/%3E%3Cpath d='M160 2l7 10-7 10-7-10z' fill='%23e8cc7a' stroke='none'/%3E%3Ccircle cx='140' cy='12' r='2.5' fill='%237cc7a0' fill-opacity='.6' stroke='none'/%3E%3Ccircle cx='180' cy='12' r='2.5' fill='%237cc7a0' fill-opacity='.6' stroke='none'/%3E%3C/svg%3E");
+  --orn-sudut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='-45 -45 90 90' fill='none' stroke='%237cc7a0' stroke-opacity='.45' stroke-width='1.3'%3E%3Crect x='-26' y='-26' width='52' height='52'/%3E%3Crect x='-26' y='-26' width='52' height='52' transform='rotate(45)'/%3E%3Ccircle r='14'/%3E%3C/svg%3E");
+  --orn-tepi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 14L10 4l10 10 10-10 10 10' fill='none' stroke='%237cc7a0' stroke-opacity='.4' stroke-width='1.3'/%3E%3Cpath d='M20 0l3 4-3 4-3-4z' fill='%23e8cc7a'/%3E%3C/svg%3E");
+  --orn-aura-1: rgb(40 150 110 / 26%);
+  --orn-aura-2: rgb(232 204 122 / 15%);
+  --orn-aura-3: rgb(90 120 220 / 18%);
+  --orn-bintang: #fff6d6;
+  --orn-bintang-op: 0.95;
+  --orn-bulan-op: 0.95;
+  --orn-lampion: #c9a64a;
+  --orn-api: #ffcf5a;
+  --orn-kaca: rgb(255 200 90 / 30%);
+}
+
+/* ---------- lapisan latar ---------- */
+.ornamen {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orn-pola {
+  position: absolute;
+  inset: -96px;
+  background-image: var(--orn-pola);
+  background-size: 96px 96px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 78%);
+  animation: geserPola 120s linear infinite;
+}
+
+@keyframes geserPola {
+  to {
+    transform: translate(96px, 96px);
+  }
+}
+
+.orn-aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+.orn-aura.a1 {
+  width: 46vmax;
+  height: 46vmax;
+  left: -12vmax;
+  top: -14vmax;
+  background: radial-gradient(circle, var(--orn-aura-1), transparent 68%);
+  animation: aura1 38s ease-in-out infinite alternate;
+}
+
+.orn-aura.a2 {
+  width: 38vmax;
+  height: 38vmax;
+  right: -10vmax;
+  top: 18vh;
+  background: radial-gradient(circle, var(--orn-aura-2), transparent 68%);
+  animation: aura2 46s ease-in-out infinite alternate;
+}
+
+.orn-aura.a3 {
+  width: 42vmax;
+  height: 42vmax;
+  left: 22vw;
+  bottom: -22vmax;
+  background: radial-gradient(circle, var(--orn-aura-3), transparent 68%);
+  animation: aura3 52s ease-in-out infinite alternate;
+}
+
+@keyframes aura1 {
+  to {
+    transform: translate(10vw, 8vh) scale(1.15);
+  }
+}
+@keyframes aura2 {
+  to {
+    transform: translate(-12vw, 10vh) scale(0.9);
+  }
+}
+@keyframes aura3 {
+  to {
+    transform: translate(-8vw, -9vh) scale(1.2);
+  }
+}
+
+/* bulan sabit */
+.orn-bulan {
+  position: absolute;
+  top: 82px;
+  right: 6vw;
+  width: clamp(70px, 9vw, 130px);
+  opacity: var(--orn-bulan-op);
+  filter: drop-shadow(0 0 22px rgb(246 231 168 / 45%));
+  animation: bulanApung 14s ease-in-out infinite alternate;
+}
+
+@keyframes bulanApung {
+  to {
+    transform: translateY(14px) rotate(-5deg);
+  }
+}
+
+/* bintang berkelip (gelap) / berlian melayang (terang) */
+.orn-bintang .bt {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--u);
+  height: var(--u);
+  border-radius: 50%;
+  background: var(--orn-bintang);
+  opacity: 0;
+  animation: kelip var(--t) ease-in-out var(--d) infinite;
+}
+
+.orn-bintang .bt.besar {
+  width: calc(var(--u) * 2.4);
+  height: calc(var(--u) * 2.4);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  background-color: var(--orn-bintang);
+}
+
+@keyframes kelip {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: var(--orn-bintang-op);
+    transform: scale(1.15);
+  }
+}
+
+/* mode terang: yang berkelip jadi berlian emas yang naik pelan */
+:root:not([data-tema='gelap']) .orn-bintang .bt {
+  animation-name: naik;
+  animation-duration: calc(var(--t) * 3);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='terang']) .orn-bintang .bt {
+    animation-name: kelip;
+    animation-duration: var(--t);
+  }
+}
+
+:root[data-tema='gelap'] .orn-bintang .bt {
+  animation-name: kelip;
+  animation-duration: var(--t);
+}
+
+@keyframes naik {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.7);
+  }
+  25%,
+  70% {
+    opacity: var(--orn-bintang-op);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-90px) scale(1.1);
+  }
+}
+
+/* lampion di tepi layar sangat lebar */
+.orn-lampion {
+  display: none;
+  position: absolute;
+  top: 62px;
+  width: 54px;
+  color: var(--orn-lampion);
+  transform-origin: 50% 0;
+  animation: ayun 6s ease-in-out infinite alternate;
+}
+
+.orn-lampion.kiri {
+  left: 3vw;
+}
+
+.orn-lampion.kanan {
+  right: 3vw;
+  animation-delay: -3s;
+}
+
+.orn-lampion .kaca {
+  fill: var(--orn-kaca);
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.orn-lampion .api {
+  fill: var(--orn-api);
+  animation: api 2.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 6px var(--orn-api));
+}
+
+@keyframes ayun {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes api {
+  from {
+    opacity: 0.65;
+    transform: scaleY(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1.08);
+  }
+}
+
+@media (min-width: 1380px) {
+  .orn-lampion {
+    display: block;
+  }
+}
+
+/* ---------- hiasan pada elemen halaman ---------- */
+main > section + section::before {
+  content: '';
+  display: block;
+  width: min(70%, 320px);
+  height: 24px;
+  margin: 0 auto;
+  background: var(--orn-pembatas) center / contain no-repeat;
+}
+
+main > section.hero + section::before,
+main > section:first-child::before {
+  display: none;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  right: -26px;
+  bottom: -26px;
+  width: 100px;
+  height: 100px;
+  background: var(--orn-sudut) center / contain no-repeat;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+
+.card:hover::after {
+  transform: rotate(45deg) scale(1.1);
+}
+
+.site-footer::before {
+  content: '';
+  display: block;
+  height: 14px;
+  background: var(--orn-tepi) center top repeat-x;
+  background-size: 40px 14px;
+}
+
+/* di dalam kartu/formulir ornamen latar tidak perlu; konten tetap terbaca karena permukaannya opak */
+
+@media (prefers-reduced-motion: reduce) {
+  .orn-pola,
+  .orn-aura,
+  .orn-bulan,
+  .orn-lampion,
+  .orn-lampion .api,
+  .orn-bintang .bt {
+    animation: none;
+  }
+  .orn-bintang .bt {
+    opacity: calc(var(--orn-bintang-op) * 0.5);
+  }
+}

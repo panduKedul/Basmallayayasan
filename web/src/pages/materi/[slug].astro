@@ -54,20 +54,46 @@ const namaTingkat = ['', 'Dasar', 'Ahli waris', 'Hitungan', 'Lanjut'];
           </span>
         </p>
 
+        <aside class="intisari">
+          <strong>Yang akan kamu pelajari</strong>
+          <p>{d.ringkas}</p>
+          <ul class="isi-bab" id="isi-bab" aria-label="Isi bab"></ul>
+        </aside>
+
+        <div class="baca-bar" id="baca-bar" hidden>
+          <button class="chip" type="button" id="b-fokus" aria-pressed="false">Mode fokus</button>
+          <div class="grup" role="group" aria-label="Cara membaca">
+            <button class="chip" type="button" id="b-gulir" aria-pressed="true">Gulir</button>
+            <button class="chip" type="button" id="b-bagian" aria-pressed="false">Per bagian</button>
+          </div>
+        </div>
+
         {d.ayat.length > 0 && (
-          <div>
+          <div class="dalil" data-hanya="awal">
             <h2>Dalil dari Al-Qur'an</h2>
             {d.ayat.map((r) => <Ayat rujukan={r} />)}
           </div>
         )}
 
-        <div class="prose">
+        <div class="prose" id="prose">
           <Content />
         </div>
 
+        <div class="bagian-nav" id="bagian-nav" hidden>
+          <button class="btn btn-ghost" type="button" id="bn-prev">Sebelumnya</button>
+          <div class="titik" id="bn-titik" role="tablist" aria-label="Bagian bab"></div>
+          <button class="btn btn-primary" type="button" id="bn-next">Berikutnya</button>
+        </div>
+
+        <section class="cek" id="cek" data-bab={entry.id} data-hanya="akhir" hidden>
+          <h2>Cek pemahaman</h2>
+          <p class="small">Tiga soal acak dari bab ini. Jawab untuk menguji apakah materinya sudah nempel.</p>
+          <div id="cek-isi"></div>
+        </section>
+
         {
           d.sumber.length > 0 && (
-            <div class="sumber">
+            <div class="sumber" data-hanya="akhir">
               <h2>Rujukan</h2>
               <ul>
                 {d.sumber.map((s) => (
@@ -78,7 +104,7 @@ const namaTingkat = ['', 'Dasar', 'Ahli waris', 'Hitungan', 'Lanjut'];
           )
         }
 
-        <div class="actions tandai">
+        <div class="actions tandai" data-hanya="akhir">
           <button class="btn btn-ghost" type="button" id="tandai" data-bab={entry.id} aria-pressed="false">Tandai bab ini selesai</button>
           <a class="btn btn-primary" href={`/materi/latihan/?bab=${entry.id}`}>Latihan soal bab ini</a>
         </div>
@@ -90,7 +116,11 @@ const namaTingkat = ['', 'Dasar', 'Ahli waris', 'Hitungan', 'Lanjut'];
       </article>
     </div>
   </section>
+  <div class="baca-progres" id="baca-progres" aria-hidden="true"><div id="baca-isi"></div></div>
+  <button class="keluar-fokus" type="button" id="b-keluar" hidden>Keluar mode fokus (Esc)</button>
+
   <script>
     import '../../scripts/progres';
+    import '../../scripts/baca';
   </script>
 </Base>

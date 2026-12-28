@@ -1,0 +1,42 @@
+---
+// Lapisan ornamen latar: pola geometri Islami, cahaya (aurora) yang bergeser pelan, bulan sabit,
+// bintang yang berkelip (mode gelap) atau berlian emas yang melayang (mode terang), dan dua lampion di tepi layar lebar.
+// Semuanya dekoratif (aria-hidden), tidak menangkap klik, dan dimatikan oleh "kurangi gerak".
+---
+
+<div class="ornamen" aria-hidden="true">
+  <div class="orn-pola"></div>
+  <div class="orn-aura a1"></div>
+  <div class="orn-aura a2"></div>
+  <div class="orn-aura a3"></div>
+  <svg class="orn-bulan" viewBox="0 0 100 100">
+    <defs>
+      <radialGradient id="bulan-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#f6e7a8" stop-opacity="0.55" />
+        <stop offset="1" stop-color="#f6e7a8" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <circle cx="50" cy="50" r="48" fill="url(#bulan-glow)" />
+    <path d="M62 18a34 34 0 1 0 0 64 28 28 0 1 1 0-64Z" fill="#f2dd9a" />
+  </svg>
+  <div class="orn-bintang" id="orn-bintang"></div>
+
+  <svg class="orn-lampion kiri" viewBox="0 0 60 140">
+    <line x1="30" y1="0" x2="30" y2="34" stroke="currentColor" stroke-width="1.5" />
+    <path d="M22 34h16l3 8H19l3-8Z" fill="currentColor" />
+    <path d="M19 42h22l5 40c0 9-7 16-16 16s-16-7-16-16l5-40Z" class="kaca" />
+    <path d="M19 42h22M23 42l-3 44M37 42l3 44M30 42v54" stroke="currentColor" stroke-width="1.2" fill="none" />
+    <ellipse cx="30" cy="72" rx="5" ry="9" class="api" />
+    <path d="M24 98h12l-3 8h-6l-3-8Z" fill="currentColor" />
+    <circle cx="30" cy="112" r="3" fill="currentColor" />
+  </svg>
+  <svg class="orn-lampion kanan" viewBox="0 0 60 140">
+    <line x1="30" y1="0" x2="30" y2="34" stroke="currentColor" stroke-width="1.5" />
+    <path d="M22 34h16l3 8H19l3-8Z" fill="currentColor" />
+    <path d="M19 42h22l5 40c0 9-7 16-16 16s-16-7-16-16l5-40Z" class="kaca" />
+    <path d="M19 42h22M23 42l-3 44M37 42l3 44M30 42v54" stroke="currentColor" stroke-width="1.2" fill="none" />
+    <ellipse cx="30" cy="72" rx="5" ry="9" class="api" />
+    <path d="M24 98h12l-3 8h-6l-3-8Z" fill="currentColor" />
+    <circle cx="30" cy="112" r="3" fill="currentColor" />
+  </svg>
+</div>
