@@ -7,14 +7,21 @@ const jelajah =
   MODUL === 'induk'
     ? [
         { label: 'Beranda', href: '/' },
+        { label: 'Tentang Kami', href: '/tentang/' },
+        { label: 'Program', href: '/program/' },
         { label: 'Jadwal kajian', href: '/jadwal/' },
+        { label: 'Publikasi', href: '/publikasi/' },
+        { label: 'Ikut Terlibat', href: '/ikut-terlibat/' },
+        { label: 'Hubungi Kami', href: '/kontak/' },
         { label: 'Ilmu Waris', href: URL_WARIS },
       ]
     : [
         { label: 'Basmalla Center', href: URL_INDUK },
+        { label: 'Tentang Kami', href: `${URL_INDUK}/tentang/` },
         { label: 'Materi dan latihan', href: '/materi/' },
         { label: 'Kalkulator waris', href: '/kalkulator/' },
         { label: 'Jadwal kajian', href: `${URL_INDUK}/jadwal/` },
+        { label: 'Hubungi Kami', href: `${URL_INDUK}/kontak/` },
       ];
 
 // Ikon sederhana (jalur SVG), satu warna mengikuti teks.

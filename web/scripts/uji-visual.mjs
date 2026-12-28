@@ -19,7 +19,7 @@ const halamanWaris = [
   ['kalkulator', '/kalkulator/'],
   ['latihan', '/materi/latihan/'],
 ];
-const halaman = mode === 'induk' ? [['beranda', '/'], ['jadwal', '/jadwal/']] : halamanWaris;
+const halaman = mode === 'induk' ? [['beranda', '/'], ['jadwal', '/jadwal/'], ['tentang', '/tentang/'], ['program', '/program/'], ['publikasi', '/publikasi/'], ['ikut-terlibat', '/ikut-terlibat/'], ['kontak', '/kontak/']] : halamanWaris;
 const layar = [
   ['hp', { width: 375, height: 800 }],
   ['desktop', { width: 1280, height: 900 }],

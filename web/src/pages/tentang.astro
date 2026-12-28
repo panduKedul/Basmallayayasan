@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import { URL_WARIS } from '../data/situs';
+---
+
+<Base
+  title="Tentang Kami"
+  description="Kenali Basmalla Center: kisah, visi dan misi, nilai, pengurus, dan mitra. Tempat belajar fiqih dengan rujukan jelas, dimulai dari ilmu waris."
+>
+  <section>
+    <div class="container narrow-kiri-lebar">
+      <KepalaHalaman
+        eyebrow="Tentang Kami"
+        judul="Belajar fiqih dengan tenang, jelas, dan terpercaya"
+        lead="Basmalla Center adalah tempat belajar fiqih yang menyajikan materi bertingkat, alat bantu yang menjelaskan langkahnya, dan kajian bersama ustadz."
+      />
+      <p class="note">
+        <strong>Halaman ini masih draf.</strong> Kisah, visi, misi, dan nilai di bawah adalah rumusan awal untuk disetujui pengurus. Bagian bertanda "Segera" menunggu data dari pengurus.
+      </p>
+
+      <nav class="lompat" aria-label="Isi halaman">
+        <a href="#kisah">Kisah kami</a>
+        <a href="#visi-misi">Visi dan misi</a>
+        <a href="#nilai">Nilai</a>
+        <a href="#pengurus">Pengurus</a>
+        <a href="#mitra">Mitra</a>
+      </nav>
+
+      <div class="blok" id="kisah">
+        <h2>Kisah kami</h2>
+        <p>
+          Banyak orang bingung ketika harus membagi warisan keluarga. Sumber di internet sering saling bertentangan, dan kalkulator yang ada memberi angka tanpa
+          menjelaskan asumsinya: mazhab apa yang dipakai, dan bagaimana sisa harta diperlakukan.
+        </p>
+        <p>
+          Dari kebutuhan itu kami memulai Basmalla Center dengan satu modul: <a href={URL_WARIS}>Ilmu Waris</a>. Isinya materi bertingkat dari dasar sampai lanjut,
+          pemandu hitung yang bertanya selangkah demi selangkah, ribuan soal latihan, dan kajian untuk bertanya langsung kepada ahlinya. Modul fiqih lain menyusul.
+        </p>
+        <p class="small"><span class="badge">Segera</span> Tahun berdiri dan para pendiri akan dicantumkan oleh pengurus.</p>
+      </div>
+
+      <div class="blok" id="visi-misi">
+        <h2>Visi dan misi <span class="badge">Usulan, menunggu persetujuan pengurus</span></h2>
+        <div class="dua-kolom">
+          <div class="kartu-isi">
+            <h3>Visi</h3>
+            <p>Menjadi tempat belajar fiqih yang tenang, jelas rujukannya, dan mudah dipahami oleh semua kalangan.</p>
+          </div>
+          <div class="kartu-isi">
+            <h3>Misi</h3>
+            <ol>
+              <li>Menyajikan materi fiqih bertingkat lengkap dengan dalil dan rujukan.</li>
+              <li>Menyediakan alat bantu yang menunjukkan langkah dan asumsi, bukan hanya angka.</li>
+              <li>Menyelenggarakan kajian dan seminar bersama ustadz yang kompeten.</li>
+              <li>Menjaga adab perbedaan pendapat dengan menyebut mazhab dan sumbernya.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="blok" id="nilai">
+        <h2>Nilai kami</h2>
+        <div class="grid">
+          <div class="card"><h3>Rujukan jelas</h3><p>Setiap bab memuat sumber. Perbedaan pendapat ditulis terang, tidak dicampur.</p></div>
+          <div class="card"><h3>Jujur pada batas</h3><p>Alat bantu kami bukan fatwa. Kasus nyata tetap perlu ustadz atau Pengadilan Agama.</p></div>
+          <div class="card"><h3>Ramah pemula</h3><p>Bahasa sehari-hari, langkah demi langkah, dan penjelasan mengapa jawabannya begitu.</p></div>
+          <div class="card"><h3>Menjaga privasi</h3><p>Membaca dan menghitung tidak butuh data pribadi. Data pendaftaran dipakai seperlunya.</p></div>
+        </div>
+      </div>
+
+      <div class="blok" id="pengurus">
+        <h2>Pengurus dan ustadz</h2>
+        <div class="kosong-kartu">
+          <p><span class="badge">Segera</span></p>
+          <p>Daftar pengurus, ustadz peninjau materi, dan para pemateri kajian akan ditampilkan di sini setelah pengurus melengkapi datanya.</p>
+          <p class="small">Setiap materi saat ini berstatus draf sampai ditinjau ustadz; status itu tertulis di tiap bab.</p>
+        </div>
+      </div>
+
+      <div class="blok" id="mitra">
+        <h2>Mitra</h2>
+        <div class="kosong-kartu">
+          <p><span class="badge">Segera</span></p>
+          <p>Lembaga yang bekerja sama dengan kami akan tampil di sini. Ingin menjadi mitra? Lihat <a href="/ikut-terlibat/#kerja-sama">halaman Ikut Terlibat</a>.</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="/jadwal/">Lihat jadwal kajian</a>
+        <a class="btn btn-ghost" href="/kontak/">Hubungi kami</a>
+      </div>
+    </div>
+  </section>
+</Base>

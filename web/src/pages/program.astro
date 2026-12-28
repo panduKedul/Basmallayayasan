@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import { URL_WARIS } from '../data/situs';
+---
+
+<Base title="Program Belajar dan Kajian" description="Program Basmalla Center: kajian dan seminar bersama ustadz, kelas, serta modul belajar Ilmu Waris dengan materi, latihan, dan kalkulator.">
+  <section>
+    <div class="container narrow-kiri-lebar">
+      <KepalaHalaman eyebrow="Program" judul="Cara belajar bersama Basmalla Center" lead="Belajar sendiri lewat modul, atau bertanya langsung di kajian. Pilih yang cocok untukmu." />
+      <div class="grid">
+        <a class="card" href="/jadwal/">
+          <span class="level-no" aria-hidden="true">1</span>
+          <h3>Kajian, seminar, dan kelas</h3>
+          <p>Acara tatap muka atau daring bersama ustadz. Ada yang gratis, ada yang berbayar. Daftar langsung lewat formulir.</p>
+          <span class="badge badge-green">Buka jadwal</span>
+        </a>
+        <a class="card" href={URL_WARIS}>
+          <span class="level-no" aria-hidden="true">2</span>
+          <h3>Modul Ilmu Waris</h3>
+          <p>14 bab bertingkat, pemandu hitung waris, ribuan soal latihan acak, dan kalkulator yang menunjukkan langkahnya.</p>
+          <span class="badge badge-green">Tersedia</span>
+        </a>
+        <div class="card">
+          <span class="level-no" aria-hidden="true">3</span>
+          <h3>Modul berikutnya</h3>
+          <p>Topik fiqih lain sedang direncanakan pengurus. Ingin mengusulkan topik? <a href="/kontak/">Beri tahu kami</a>.</p>
+          <span class="badge">Segera</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

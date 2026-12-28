@@ -36,7 +36,7 @@ for (const [nama, ukuran] of [['desktop', { width: 1280, height: 900 }], ['hp', 
     cek(`${nama}: 6 lencana melayang`, (await page.locator('.melayang').count()) === 6);
     const brand = await page.locator('header a.brand').getAttribute('href');
     cek(`${nama}: logo menuju domain utama`, brand.startsWith('https://') && !brand.includes('basmallawaris'));
-    cek(`${nama}: menu Jadwal disembunyikan di situs modul`, (await page.locator('nav.nav a', { hasText: 'Jadwal' }).count()) === 0);
+    cek(`${nama}: menu Jadwal disembunyikan di situs modul`, (await page.locator('.menu-utama a', { hasText: 'Jadwal' }).count()) === 0);
     cek(`${nama}: kalender ringkas satu bulan di beranda`, (await page.locator('.kal-ringkas').count()) === 1 && (await page.locator('#kal-next').count()) === 0);
     cek(`${nama}: tombol menuju kalender lengkap`, ((await page.locator('.kal-ringkas a', { hasText: 'Kalender lengkap' }).getAttribute('href')) ?? '').endsWith('/jadwal/'));
     const pilW = page.locator('.kal-ringkas .pil').first();
@@ -48,7 +48,7 @@ for (const [nama, ukuran] of [['desktop', { width: 1280, height: 900 }], ['hp', 
     cek(`${nama}: Detail menuju Basmalla Center`, det.startsWith('https://') && det.includes('/jadwal/#a-'));
     await page.screenshot({ path: `${keluar}/waris-kalender-${nama}.png` });
   } else {
-    cek(`${nama}: menu Modul disembunyikan`, (await page.locator('nav.nav a', { hasText: 'Modul' }).count()) === 0);
+    cek(`${nama}: menu Modul disembunyikan`, (await page.locator('.menu-utama a', { hasText: /^Modul$/ }).count()) === 0);
     cek(`${nama}: kartu modul tampil`, (await page.locator('#modul .card').count()) === 2);
     cek(`${nama}: kajian terdekat di beranda induk`, (await page.locator('#daftar-acara .event').count()) >= 1);
 

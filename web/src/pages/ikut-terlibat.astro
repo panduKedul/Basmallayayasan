@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import FormUmum from '../components/FormUmum.astro';
+---
+
+<Base title="Ikut Terlibat" description="Ikut kajian, jadi pengajar atau relawan, atau ajak lembaga Anda bekerja sama dengan Basmalla Center. Isi formulir singkat dan kami hubungi Anda.">
+  <section>
+    <div class="container narrow-kiri-lebar">
+      <KepalaHalaman eyebrow="Ikut Terlibat" judul="Ada banyak cara ikut belajar dan membantu" lead="Mulai dari mendaftar kajian, membantu menyelenggarakan acara, sampai mengajak lembagamu bekerja sama." />
+
+      <div class="blok" id="kajian">
+        <h2>Ikut kajian</h2>
+        <p>Pilih acara di kalender, lalu daftar lewat formulir. Gratis maupun berbayar tetap lewat satu pintu.</p>
+        <a class="btn btn-primary" href="/jadwal/">Lihat jadwal dan daftar</a>
+      </div>
+
+      <div class="blok" id="relawan">
+        <h2>Jadi pengajar atau relawan</h2>
+        <p>Kami butuh narasumber, panitia acara, penyunting, desainer, dan penerjemah. Ceritakan minatmu.</p>
+        <div class="daftar-form form-kotak">
+          <FormUmum nama="relawan" tombol="Kirim minat saya" sukses="Terima kasih. Pengurus akan menghubungi lewat email atau WhatsApp yang Anda isi.">
+            <div class="field"><label for="r-nama">Nama lengkap <span class="wajib">*</span></label><input id="r-nama" name="nama" type="text" autocomplete="name" maxlength="100" required /><span class="galat" data-galat="nama"></span></div>
+            <div class="field"><label for="r-email">Email <span class="wajib">*</span></label><input id="r-email" name="email" type="email" autocomplete="email" maxlength="120" required /><span class="galat" data-galat="email"></span></div>
+            <div class="field"><label for="r-wa">Nomor WhatsApp <span class="wajib">*</span></label><input id="r-wa" name="whatsapp" type="tel" inputmode="tel" placeholder="0812xxxxxxxx" maxlength="20" required /><span class="galat" data-galat="whatsapp"></span></div>
+            <div class="field"><label for="r-kota">Kota domisili <span class="wajib">*</span></label><input id="r-kota" name="kota" type="text" maxlength="80" required /><span class="galat" data-galat="kota"></span></div>
+            <div class="field">
+              <label for="r-peran">Minat peran <span class="wajib">*</span></label>
+              <select id="r-peran" name="peran" required>
+                <option value="">Pilih salah satu</option>
+                <option>Pengajar atau narasumber</option>
+                <option>Panitia acara</option>
+                <option>Penyunting atau penulis</option>
+                <option>Desain dan media</option>
+                <option>Penerjemah</option>
+                <option>Lainnya</option>
+              </select>
+              <span class="galat" data-galat="peran"></span>
+            </div>
+            <div class="field"><label for="r-pesan">Ceritakan latar belakang atau keahlianmu</label><textarea id="r-pesan" name="pesan" rows="4" maxlength="800"></textarea></div>
+          </FormUmum>
+        </div>
+      </div>
+
+      <div class="blok" id="kerja-sama">
+        <h2>Kerja sama lembaga</h2>
+        <p>Untuk sekolah, kampus, masjid, perusahaan, atau komunitas yang ingin menyelenggarakan kajian atau memakai modul belajar kami.</p>
+        <div class="daftar-form form-kotak">
+          <FormUmum nama="kerja-sama" tombol="Kirim ajakan kerja sama" sukses="Terima kasih. Pengurus akan menghubungi perwakilan lembaga Anda.">
+            <div class="field"><label for="k-lembaga">Nama lembaga <span class="wajib">*</span></label><input id="k-lembaga" name="lembaga" type="text" maxlength="120" required /><span class="galat" data-galat="lembaga"></span></div>
+            <div class="field"><label for="k-nama">Nama perwakilan <span class="wajib">*</span></label><input id="k-nama" name="nama" type="text" autocomplete="name" maxlength="100" required /><span class="galat" data-galat="nama"></span></div>
+            <div class="field"><label for="k-email">Email <span class="wajib">*</span></label><input id="k-email" name="email" type="email" autocomplete="email" maxlength="120" required /><span class="galat" data-galat="email"></span></div>
+            <div class="field"><label for="k-wa">Nomor WhatsApp <span class="wajib">*</span></label><input id="k-wa" name="whatsapp" type="tel" inputmode="tel" placeholder="0812xxxxxxxx" maxlength="20" required /><span class="galat" data-galat="whatsapp"></span></div>
+            <div class="field">
+              <label for="k-jenis">Bentuk kerja sama <span class="wajib">*</span></label>
+              <select id="k-jenis" name="jenis" required>
+                <option value="">Pilih salah satu</option>
+                <option>Kajian atau seminar di lembaga kami</option>
+                <option>Penyelenggaraan acara bersama</option>
+                <option>Memakai modul belajar untuk anggota</option>
+                <option>Lainnya</option>
+              </select>
+              <span class="galat" data-galat="jenis"></span>
+            </div>
+            <div class="field"><label for="k-pesan">Rencana singkat</label><textarea id="k-pesan" name="pesan" rows="4" maxlength="800"></textarea></div>
+          </FormUmum>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/form-umum';
+  </script>
+</Base>

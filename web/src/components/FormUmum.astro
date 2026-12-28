@@ -1,0 +1,23 @@
+---
+// Formulir Netlify serbaguna: satu nama formulir = satu "wadah" data di dasbor Netlify (Forms), bisa diekspor CSV.
+interface Props {
+  nama: string;
+  tombol?: string;
+  sukses: string;
+}
+const { nama, tombol = 'Kirim', sukses } = Astro.props;
+---
+
+<form class="form-netlify" name={nama} method="POST" action="/jadwal/terima/" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+  <input type="hidden" name="form-name" value={nama} />
+  <p class="jebakan" aria-hidden="true"><label>Jangan diisi: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+  <slot />
+  <label class="switch setuju">
+    <input type="checkbox" name="setuju" value="ya" required />
+    <span>Saya setuju data ini dipakai untuk menanggapi permintaan saya sesuai <a href="/privasi/">kebijakan privasi</a>. <span class="wajib">*</span></span>
+  </label>
+  <span class="galat" data-galat="setuju"></span>
+  <div class="actions"><button class="btn btn-primary btn-besar" type="submit">{tombol}</button></div>
+  <p class="galat galat-umum" role="alert" hidden></p>
+  <div class="sukses" hidden tabindex="-1"><h3>Terkirim</h3><p>{sukses}</p></div>
+</form>

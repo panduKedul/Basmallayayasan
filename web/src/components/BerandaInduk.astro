@@ -61,6 +61,22 @@ const viewBasmalah = `${b[0] - 40} ${b[1] - 40} ${b[2] - b[0] + 80} ${b[3] - b[1
   </div>
 </section>
 
+<section>
+  <div class="container dua-kolom tentang-ringkas">
+    <div>
+      <p class="eyebrow">Tentang Kami</p>
+      <h2>Belajar fiqih tanpa bingung</h2>
+    </div>
+    <div>
+      <p>
+        Basmalla Center menyajikan materi bertingkat dengan rujukan jelas, alat bantu yang menunjukkan langkahnya, dan kajian bersama ustadz. Kami mulai dari ilmu
+        waris, karena di sanalah banyak keluarga paling sering bingung.
+      </p>
+      <div class="actions"><a class="btn btn-ghost" href="/tentang/">Kenali kami lebih dekat</a></div>
+    </div>
+  </div>
+</section>
+
 <section id="modul">
   <div class="container">
     <div class="section-head">
@@ -94,6 +110,20 @@ const viewBasmalah = `${b[0] - 40} ${b[1] - 40} ${b[2] - b[0] + 80} ${b[3] - b[1
       {acara.map((a) => <AcaraKartu a={a} />)}
     </div>
     <p id="kosong" class="small" hidden>Belum ada jadwal mendatang.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <h2>Ikut terlibat</h2>
+      <p>Belajar, membantu, atau bekerja sama. Semua lewat formulir sederhana.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="/jadwal/"><h3>Daftar kajian</h3><p>Pilih acara di kalender lalu daftar. Ada yang gratis, ada yang berbayar.</p></a>
+      <a class="card" href="/ikut-terlibat/#relawan"><h3>Jadi pengajar atau relawan</h3><p>Bantu menyelenggarakan kajian sesuai keahlianmu.</p></a>
+      <a class="card" href="/ikut-terlibat/#kerja-sama"><h3>Kerja sama lembaga</h3><p>Untuk sekolah, kampus, masjid, dan komunitas.</p></a>
+    </div>
   </div>
 </section>
 

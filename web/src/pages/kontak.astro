@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import FormUmum from '../components/FormUmum.astro';
+import { kontak, tautanWa } from '../data/kontak';
+---
+
+<Base title="Hubungi Kami" description="Hubungi Basmalla Center untuk bertanya soal kajian, pendaftaran, kerja sama, atau materi. Kirim pesan lewat formulir atau lewat kontak resmi kami.">
+  <section>
+    <div class="container narrow-kiri-lebar">
+      <KepalaHalaman eyebrow="Hubungi Kami" judul="Ada pertanyaan? Kami siap membantu" lead="Tulis pesanmu lewat formulir. Untuk urusan mendesak, pakai kontak di samping." />
+      <div class="daftar-layout">
+        <div class="kartu-isi">
+          <h2>Kontak resmi</h2>
+          <p><strong>{kontak.namaPic}</strong><br />{kontak.peran}</p>
+          <ul class="foot-list kontak">
+            <li><span class="lbl">WhatsApp</span>{tautanWa ? <a href={tautanWa} rel="noopener noreferrer" target="_blank">+{kontak.whatsapp}</a> : <span class="kosong">Segera diumumkan</span>}</li>
+            <li><span class="lbl">Email</span>{kontak.email ? <a href={`mailto:${kontak.email}`}>{kontak.email}</a> : <span class="kosong">Segera diumumkan</span>}</li>
+            <li><span class="lbl">Alamat</span>{kontak.alamat ? <span>{kontak.alamat}</span> : <span class="kosong">Segera diumumkan</span>}</li>
+            <li><span class="lbl">Jam layanan</span>{kontak.jam ? <span>{kontak.jam}</span> : <span class="kosong">Segera diumumkan</span>}</li>
+          </ul>
+        </div>
+        <div class="daftar-form">
+          <h2>Kirim pesan</h2>
+          <FormUmum nama="kontak" tombol="Kirim pesan" sukses="Terima kasih. Pesanmu sudah kami terima dan akan dibalas lewat email atau WhatsApp.">
+            <div class="field"><label for="c-nama">Nama <span class="wajib">*</span></label><input id="c-nama" name="nama" type="text" autocomplete="name" maxlength="100" required /><span class="galat" data-galat="nama"></span></div>
+            <div class="field"><label for="c-email">Email <span class="wajib">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="120" required /><span class="galat" data-galat="email"></span></div>
+            <div class="field">
+              <label for="c-topik">Topik <span class="wajib">*</span></label>
+              <select id="c-topik" name="topik" required>
+                <option value="">Pilih salah satu</option>
+                <option>Pendaftaran atau jadwal kajian</option>
+                <option>Materi dan kalkulator waris</option>
+                <option>Kerja sama</option>
+                <option>Saran atau laporan kesalahan isi</option>
+                <option>Lainnya</option>
+              </select>
+              <span class="galat" data-galat="topik"></span>
+            </div>
+            <div class="field"><label for="c-pesan">Pesan <span class="wajib">*</span></label><textarea id="c-pesan" name="pesan" rows="5" maxlength="1000" required></textarea><span class="galat" data-galat="pesan"></span></div>
+          </FormUmum>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/form-umum';
+  </script>
+</Base>

@@ -1,0 +1,14 @@
+---
+interface Props {
+  judul: string;
+  lead?: string;
+  eyebrow?: string;
+}
+const { judul, lead, eyebrow } = Astro.props;
+---
+
+<header class="kepala-halaman">
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h1>{judul}</h1>
+  {lead && <p class="lead">{lead}</p>}
+</header>
