@@ -50,7 +50,7 @@ export function buatIcs(a: Acara): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Yayasan Basmalla//Jadwal//ID',
+    'PRODID:-//Basmalla Center//Jadwal//ID',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
     `UID:${a.id}@basmalla`,

@@ -1,4 +1,4 @@
-# Yayasan Basmalla: modul Ilmu Waris
+# Basmalla Center: modul Ilmu Waris
 
 Website pembelajaran fiqih. Modul pertama: waris (faraidh).
 

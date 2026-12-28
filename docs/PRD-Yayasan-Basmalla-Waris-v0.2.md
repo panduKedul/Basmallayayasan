@@ -1,11 +1,11 @@
-# PRD: Yayasan Basmalla, Modul Ilmu Waris (Faraidh)
+# PRD: Basmalla Center, Modul Ilmu Waris (Faraidh)
 
 Versi 0.2 (draf kerja, menggantikan v0.1) | 2026-12-28 | Penyusun: Pandu + Claude
 Status: **draf untuk ditinjau tim lain.** Isi fiqih wajib ditinjau ustadz/ulama sebelum tayang.
 
 ## 1. Maksud dan alasan
 
-Yayasan Basmalla ingin punya website pembelajaran fiqih Islam. Modul pertama adalah **ilmu waris (faraidh)**. Modul lain menyusul, jadi struktur harus mudah ditambah.
+Basmalla Center ingin punya website pembelajaran fiqih Islam. Modul pertama adalah **ilmu waris (faraidh)**. Modul lain menyusul, jadi struktur harus mudah ditambah.
 
 Alasan memulai dari waris: masyarakat sering bingung soal pembagian warisan, sumber di internet sering saling bertentangan, dan kalkulator waris yang ada memberi hasil berbeda untuk kasus yang sama karena perlakuan sisa harta (radd) dan mazhab tidak dijelaskan.
 

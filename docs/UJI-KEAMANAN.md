@@ -1,4 +1,4 @@
-# Uji keamanan website Yayasan Basmalla
+# Uji keamanan website Basmalla Center
 
 ## Rancangan yang mengurangi serangan
 
@@ -47,7 +47,7 @@
    ```
 4. Jalankan situs lokal, lalu pindai:
    ```powershell
-   cd "E:\AI Agent\Yayasan Basmalla\web"
+   cd "E:\AI Agent\Basmalla Center\web"
    npm run build
    npx astro preview --port 4321 --host 0.0.0.0
    # di jendela lain:

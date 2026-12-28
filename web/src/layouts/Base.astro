@@ -4,14 +4,14 @@ import '@fontsource/amiri/400.css';
 import '@fontsource/amiri/700.css';
 import '../styles/global.css';
 import '../styles/gerak.css';
-import { MODUL, URL_WARIS } from '../data/situs';
+import { MODUL, URL_WARIS, URL_INDUK } from '../data/situs';
 
 interface Props {
   title: string;
   description?: string;
   aktif?: 'beranda' | 'materi' | 'latihan' | 'jadwal' | 'kalkulator';
 }
-const { title, description = 'Belajar ilmu waris (faraidh) dari dasar bersama Yayasan Basmalla.', aktif } = Astro.props;
+const { title, description = 'Belajar ilmu waris (faraidh) dari dasar bersama Basmalla Center.', aktif } = Astro.props;
 const navWaris = [
   { id: 'beranda', href: '/', label: 'Beranda' },
   { id: 'materi', href: '/materi/', label: 'Materi' },
@@ -26,7 +26,7 @@ const nav = MODUL === 'induk'
       { id: 'waris', href: URL_WARIS, label: 'Ilmu Waris' },
     ]
   : navWaris;
-const judul = title === 'Yayasan Basmalla' ? title : `${title} | Yayasan Basmalla`;
+const judul = title === 'Basmalla Center' ? title : `${title} | Basmalla Center`;
 ---
 
 <!doctype html>
@@ -49,14 +49,14 @@ const judul = title === 'Yayasan Basmalla' ? title : `${title} | Yayasan Basmall
     <a class="skip" href="#isi">Lewati ke isi</a>
     <header class="site-header">
       <div class="container bar">
-        <a class="brand" href="/" aria-label="Yayasan Basmalla, ke Beranda">
+        <a class="brand" href={MODUL === 'induk' ? '/' : URL_INDUK} aria-label="Basmalla Center, ke situs utama">
           <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <circle cx="20" cy="20" r="19" fill="currentColor" opacity="0.12" />
             <path d="M20 8c-5 0-9 2-9 2v18s4-2 9-2 9 2 9 2V10s-4-2-9-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
             <path d="M20 8v18" stroke="currentColor" stroke-width="2" />
             <circle cx="30" cy="9" r="3" fill="#e9c766" />
           </svg>
-          <span>Yayasan Basmalla</span>
+          <span>Basmalla Center</span>
         </a>
         <nav class="nav" aria-label="Menu utama">
           {nav.map((n) => <a href={n.href} aria-current={aktif === n.id ? 'page' : undefined}>{n.label}</a>)}
@@ -80,7 +80,7 @@ const judul = title === 'Yayasan Basmalla' ? title : `${title} | Yayasan Basmall
     <footer class="site-footer">
       <div class="container cols">
         <div>
-          <h2>Yayasan Basmalla</h2>
+          <h2>Basmalla Center</h2>
           <p>Belajar fiqih dengan rujukan jelas. Modul pertama: ilmu waris (faraidh).</p>
         </div>
         <div>

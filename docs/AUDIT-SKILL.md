@@ -28,7 +28,7 @@ Pola yang dicari: `Invoke-Expression`, `iex (`, `FromBase64String`, `base64 -d`,
 ## 2. UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill)
 
 - Commit yang diperiksa: `336a501bafa5d34c3d91f39b45d35636d410252b` (2026-12-28). Lisensi MIT.
-- Repo besar: memuat juga skill `brand`, `design`, `design-system`, `slides`. **Hanya `ui-ux-pro-max` yang dipasang**, di level proyek: `Yayasan Basmalla/.claude/skills/ui-ux-pro-max` (folder `tests` dibuang).
+- Repo besar: memuat juga skill `brand`, `design`, `design-system`, `slides`. **Hanya `ui-ux-pro-max` yang dipasang**, di level proyek: `Basmalla Center/.claude/skills/ui-ux-pro-max` (folder `tests` dibuang).
 - Skrip inti (`core.py`, `design_system.py`, `search.py`, `preview.py`, `reasoning_contract.py`, `validate_data.py`): hanya membaca CSV lokal. Tidak ada `subprocess`, `socket`, `requests`, `eval`, atau `exec`. `reasoning_contract.py` menyatakan tata bahasanya "tertutup dan tidak dapat dieksekusi". `preview.py` hanya menulis HTML yang menautkan Google Fonts. Satu-satunya URL luar di skrip adalah daftar putih `fonts.googleapis.com` dan `fonts.gstatic.com` untuk tampilan pratinjau.
 - Skill lain di repo (`brand`, `design`, `design-system`) memakai `subprocess` dan `urllib`, dan `design/logo/generate.py` memanggil API gambar. **Tidak dipasang** karena tidak diperlukan.
 - **Kesimpulan:** skill inti aman untuk dipakai. Hasil rekomendasinya generik (gaya Claymorphism indigo untuk anak) dan **tidak dipakai** untuk warna situs; yang dipakai hanya daftar periksa aksesibilitas.
