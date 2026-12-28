@@ -1,7 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AcaraKartu from '../../components/Acara.astro';
-import { acara } from '../../lib/jadwal';
+import { acara, tautanAman } from '../../lib/jadwal';
+
+// Data untuk kalender interaktif; tautan pendaftaran sudah disaring (hanya https).
+const dataKalender = acara.map((a) => ({
+  id: a.id, judul: a.judul, jenis: a.jenis, tanggal: a.tanggal, mulai: a.mulai, selesai: a.selesai,
+  tempat: a.tempat, mode: a.mode, pemateri: a.pemateri, daftar: tautanAman(a.daftar), contoh: a.contoh === true,
+}));
 ---
 
 <Base title="Jadwal" description="Jadwal kajian dan seminar ilmu waris Yayasan Basmalla." aktif="jadwal">
@@ -10,6 +16,22 @@ import { acara } from '../../lib/jadwal';
       <h1>Jadwal kajian dan seminar</h1>
       <p class="small">Tanyakan kasus nyata Anda langsung kepada pemateri. Jadwal diperbarui oleh tim yayasan.</p>
 
+      <div class="kal" id="kal" data-acara={JSON.stringify(dataKalender)}>
+        <div class="kal-bar">
+          <button class="kal-btn" type="button" id="kal-prev" aria-label="Bulan sebelumnya">‹</button>
+          <h2 id="kal-judul" aria-live="polite">Kalender</h2>
+          <button class="kal-btn" type="button" id="kal-next" aria-label="Bulan berikutnya">›</button>
+          <button class="kal-btn" type="button" id="kal-hariini">Hari ini</button>
+        </div>
+        <div class="kal-nama" aria-hidden="true">
+          <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Ahad</span>
+        </div>
+        <div class="kal-grid" id="kal-grid"></div>
+        <p class="kal-legend"><span><i></i>Kajian</span><span><i class="sem"></i>Seminar</span><span>Arahkan kursor (atau ketuk) pada acara untuk melihat ringkasannya.</span></p>
+      </div>
+      <noscript><p class="note">Kalender butuh JavaScript. Daftar acara tetap tersedia di bawah.</p></noscript>
+
+      <h2>Daftar acara</h2>
       <div class="chips" role="group" aria-label="Saring jadwal" id="saring">
         <button class="chip" type="button" data-saring="semua" aria-pressed="true">Mendatang</button>
         <button class="chip" type="button" data-saring="kajian" aria-pressed="false">Kajian</button>
@@ -27,5 +49,6 @@ import { acara } from '../../lib/jadwal';
 
   <script>
     import '../../scripts/jadwal';
+    import '../../scripts/kalender';
   </script>
 </Base>

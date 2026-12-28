@@ -31,7 +31,7 @@ const namaTingkat = ['', 'Dasar', 'Ahli waris', 'Hitungan', 'Lanjut'];
                   .filter((m) => m.data.tingkat === n)
                   .map((m) => (
                     <li>
-                      <a href={`/materi/${m.id}/`} aria-current={m.id === entry.id ? 'page' : undefined}>{m.data.judul}</a>
+                      <a href={`/materi/${m.id}/`} data-bab={m.id} aria-current={m.id === entry.id ? 'page' : undefined}>{m.data.judul}</a>
                     </li>
                   ))}
               </ol>
@@ -78,6 +78,8 @@ const namaTingkat = ['', 'Dasar', 'Ahli waris', 'Hitungan', 'Lanjut'];
           )
         }
 
+        <button class="btn btn-ghost tandai" type="button" id="tandai" data-bab={entry.id} aria-pressed="false">Tandai bab ini selesai</button>
+
         <div class="pager">
           {sebelum ? <a class="btn btn-ghost btn-sm" href={`/materi/${sebelum.id}/`}>Sebelumnya: {sebelum.data.judul}</a> : <span />}
           {sesudah ? <a class="btn btn-primary btn-sm" href={`/materi/${sesudah.id}/`}>Berikutnya: {sesudah.data.judul}</a> : <a class="btn btn-primary btn-sm" href="/kalkulator/">Coba kalkulator</a>}
@@ -85,4 +87,7 @@ const namaTingkat = ['', 'Dasar', 'Ahli waris', 'Hitungan', 'Lanjut'];
       </article>
     </div>
   </section>
+  <script>
+    import '../../scripts/progres';
+  </script>
 </Base>

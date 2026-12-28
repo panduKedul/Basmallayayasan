@@ -9,6 +9,12 @@ const kelompok: { judul: string; kunci: HeirKey[] }[] = [
   { judul: 'Saudara', kunci: ['saudaraL', 'saudaraP', 'seayahL', 'seayahP', 'seibuL', 'seibuP'] },
   { judul: 'Kerabat laki-laki yang lebih jauh', kunci: ['keponakanL', 'keponakanSeayahL', 'pamanKandung', 'pamanSeayah', 'sepupuKandung', 'sepupuSeayah'] },
 ];
+// Isian pemandu: [kunci, label]
+const S = (k: HeirKey): [HeirKey, string] => [k, LABEL[k]];
+const stepAnak = [S('anakL'), S('anakP')];
+const stepCucu = [S('cucuL'), S('cucuP'), S('cucuLdariP'), S('cucuPdariP')];
+const stepSaudara = [S('saudaraL'), S('saudaraP')];
+const stepSaudaraLain = [S('seayahL'), S('seayahP'), S('seibuL'), S('seibuP')];
 const maks = (k: HeirKey) => (k === 'suami' ? 1 : k === 'istri' ? 4 : ['ayah', 'ibu', 'kakek', 'nenekIbu', 'nenekAyah'].includes(k) ? 1 : 50);
 ---
 
@@ -21,8 +27,124 @@ const maks = (k: HeirKey) => (k === 'suami' ? 1 : k === 'istri' ? 4 : ['ayah', '
         di luar cakupan akan ditolak dengan penjelasan, tidak ditebak.
       </p>
 
+      <div class="mode-tabs" role="tablist" aria-label="Pilih cara mengisi">
+        <button class="mode-tab" type="button" role="tab" id="tab-pemandu" aria-selected="true" aria-controls="panel-pemandu">Pemandu (untuk pemula)</button>
+        <button class="mode-tab" type="button" role="tab" id="tab-lengkap" aria-selected="false" aria-controls="form">Isian lengkap</button>
+      </div>
+
       <div class="calc">
-        <form id="form" novalidate>
+        <div id="panel-pemandu" class="wizard" role="tabpanel" aria-labelledby="tab-pemandu">
+          <div class="wz-progress" aria-hidden="true"><div class="wz-bar" id="wz-bar"></div></div>
+          <p class="wz-count" id="wz-count" aria-live="polite">Langkah 1 dari 6</p>
+
+          <section class="wz-step" data-step="1">
+            <h2>Siapa yang meninggal?</h2>
+            <p class="small">Orang yang meninggal dan meninggalkan harta disebut pewaris.</p>
+            <div class="choices" role="radiogroup" aria-label="Jenis kelamin pewaris">
+              <label class="choice"><input type="radio" name="jk" value="L" checked /><span>Laki-laki</span></label>
+              <label class="choice"><input type="radio" name="jk" value="P" /><span>Perempuan</span></label>
+            </div>
+          </section>
+
+          <section class="wz-step" data-step="2" hidden>
+            <h2>Apakah pasangannya masih hidup?</h2>
+            <div data-jk="L">
+              <p class="small">Pewaris laki-laki: berapa istri yang masih hidup? (Paling banyak 4.)</p>
+              <div class="stepper-row"><span>Istri</span>
+                <div class="stepper"><button type="button" data-dec aria-label="Kurangi istri">−</button><input type="number" data-w="istri" min="0" max="4" value="0" inputmode="numeric" aria-label="Jumlah istri" /><button type="button" data-inc aria-label="Tambah istri">+</button></div>
+              </div>
+            </div>
+            <div data-jk="P" hidden>
+              <p class="small">Pewaris perempuan: apakah suaminya masih hidup?</p>
+              <label class="switch"><input type="checkbox" data-w="suami" /><span>Ya, suami masih hidup</span></label>
+            </div>
+          </section>
+
+          <section class="wz-step" data-step="3" hidden>
+            <h2>Apakah ada anak?</h2>
+            <p class="small">Hitung anak kandung yang masih hidup. Isi 0 bila tidak ada.</p>
+            {stepAnak.map(([k, l]) => (
+              <div class="stepper-row"><span>{l}</span>
+                <div class="stepper"><button type="button" data-dec aria-label={`Kurangi ${l}`}>−</button><input type="number" data-w={k} min="0" max="50" value="0" inputmode="numeric" aria-label={l} /><button type="button" data-inc aria-label={`Tambah ${l}`}>+</button></div>
+              </div>
+            ))}
+            <details class="more">
+              <summary>Ada cucu dari anak yang sudah meninggal lebih dulu?</summary>
+              <p class="small">Cucu dari anak laki-laki mewarisi bila tidak ada anak laki-laki. Cucu dari anak perempuan baru dihitung pada aturan KHI (langkah 6).</p>
+              {stepCucu.map(([k, l]) => (
+                <div class="stepper-row"><span>{l}</span>
+                  <div class="stepper"><button type="button" data-dec aria-label={`Kurangi ${l}`}>−</button><input type="number" data-w={k} min="0" max="50" value="0" inputmode="numeric" aria-label={l} /><button type="button" data-inc aria-label={`Tambah ${l}`}>+</button></div>
+                </div>
+              ))}
+            </details>
+          </section>
+
+          <section class="wz-step" data-step="4" hidden>
+            <h2>Bagaimana orang tuanya?</h2>
+            <p class="small">Centang yang masih hidup saat pewaris meninggal.</p>
+            <label class="switch"><input type="checkbox" data-w="ayah" /><span>Ayah masih hidup</span></label>
+            <label class="switch"><input type="checkbox" data-w="ibu" /><span>Ibu masih hidup</span></label>
+            <details class="more">
+              <summary>Kakek dan nenek</summary>
+              <p class="small">Kakek dan nenek mewarisi bila orang tua yang menghubungkan mereka sudah tidak ada.</p>
+              <label class="switch"><input type="checkbox" data-w="kakek" /><span>Kakek (ayah dari ayah)</span></label>
+              <label class="switch"><input type="checkbox" data-w="nenekIbu" /><span>Nenek (ibu dari ibu)</span></label>
+              <label class="switch"><input type="checkbox" data-w="nenekAyah" /><span>Nenek (ibu dari ayah)</span></label>
+            </details>
+          </section>
+
+          <section class="wz-step" data-step="5" hidden>
+            <h2>Apakah ada saudara?</h2>
+            <p class="small"><strong>Kandung</strong> = satu ayah satu ibu. <strong>Seayah</strong> = satu ayah beda ibu. <strong>Seibu</strong> = satu ibu beda ayah.</p>
+            {stepSaudara.map(([k, l]) => (
+              <div class="stepper-row"><span>{l}</span>
+                <div class="stepper"><button type="button" data-dec aria-label={`Kurangi ${l}`}>−</button><input type="number" data-w={k} min="0" max="50" value="0" inputmode="numeric" aria-label={l} /><button type="button" data-inc aria-label={`Tambah ${l}`}>+</button></div>
+              </div>
+            ))}
+            <details class="more">
+              <summary>Saudara seayah atau seibu</summary>
+              {stepSaudaraLain.map(([k, l]) => (
+                <div class="stepper-row"><span>{l}</span>
+                  <div class="stepper"><button type="button" data-dec aria-label={`Kurangi ${l}`}>−</button><input type="number" data-w={k} min="0" max="50" value="0" inputmode="numeric" aria-label={l} /><button type="button" data-inc aria-label={`Tambah ${l}`}>+</button></div>
+                </div>
+              ))}
+            </details>
+            <p class="small">Kerabat yang lebih jauh (keponakan, paman, sepupu) ada di tab "Isian lengkap".</p>
+          </section>
+
+          <section class="wz-step" data-step="6" hidden>
+            <h2>Berapa hartanya?</h2>
+            <div class="field">
+              <label for="w-harta">Total harta (rupiah)</label>
+              <input id="w-harta" type="number" inputmode="numeric" min="0" step="1" value="1200000000" />
+              <span class="hint" id="w-harta-teks">Rp1.200.000.000</span>
+            </div>
+            <label class="switch" id="w-bersama-wrap"><input type="checkbox" id="w-bersama" /><span>Harta didapat bersama selama menikah (pasangan berhak 50% lebih dulu)</span></label>
+            <div class="field">
+              <label for="w-biaya">Biaya perawatan jenazah</label>
+              <input id="w-biaya" type="number" inputmode="numeric" min="0" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="w-hutang">Hutang almarhum</label>
+              <input id="w-hutang" type="number" inputmode="numeric" min="0" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="w-aturan">Aturan yang dipakai</label>
+              <select id="w-aturan">
+                <option value="syafii-klasik">Syafi'i klasik (fiqh)</option>
+                <option value="syafii-khi">Syafi'i dengan KHI (hukum di Pengadilan Agama)</option>
+              </select>
+              <span class="hint">Tidak yakin? Coba keduanya dan bandingkan hasilnya.</span>
+            </div>
+          </section>
+
+          <div class="wz-nav">
+            <button class="btn btn-ghost" type="button" id="wz-back" hidden>Kembali</button>
+            <button class="btn btn-primary" type="button" id="wz-next">Lanjut</button>
+          </div>
+        </div>
+
+        <form id="form" novalidate hidden>
           <fieldset>
             <legend>Contoh cepat</legend>
             <div class="chips">

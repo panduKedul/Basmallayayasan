@@ -17,6 +17,7 @@ const halaman = [
   ['bab-furudh', '/materi/bagian-pasti-furudh/'],
   ['jadwal', '/jadwal/'],
   ['kalkulator', '/kalkulator/'],
+  ['latihan', '/latihan/'],
 ];
 const layar = [
   ['hp', { width: 375, height: 800 }],
@@ -52,9 +53,10 @@ const err = [];
 page.on('console', (m) => m.type() === 'error' && err.push(m.text()));
 page.on('pageerror', (e) => err.push(e.message));
 await page.goto(dasar + '/kalkulator/', { waitUntil: 'networkidle' });
+await page.click('#tab-lengkap');
 await page.click('[data-contoh="akdariyah"]');
-await page.waitForSelector('#hasil table');
-const teks = await page.innerText('#hasil');
+await page.waitForSelector('#hasil .bagi');
+const teks = await page.textContent('#hasil');
 laporan.push({ uji: 'akdariyah', ok: /8\/27/.test(teks) && /4\/27/.test(teks) && /Akdariyah/.test(teks) });
 await page.screenshot({ path: `${keluar}/kalkulator-akdariyah.png`, fullPage: true });
 

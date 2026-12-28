@@ -17,6 +17,11 @@ const tingkat = [
       <h1>Materi waris</h1>
       <p class="lead small">Empat tingkat dengan satu urutan belajar. Setiap bab memuat dalil, contoh, dan rujukan.</p>
       <p class="note"><strong>Status:</strong> seluruh bab masih draf dan menunggu tinjauan ustadz. Perbedaan pendapat ditandai di tiap bab.</p>
+      <div class="progres-materi" id="progres-total" data-total={semua.length}>
+        <div class="wz-progress" aria-hidden="true"><div class="wz-bar" id="progres-bar"></div></div>
+        <span class="small" id="progres-teks">0 dari {semua.length} bab selesai</span>
+      </div>
+      <p class="small">Bingung mulai dari mana? Mulai dari bab pertama di Tingkat 1, lalu coba <a href="/latihan/">latihan soal</a> dan <a href="/kalkulator/">pemandu kalkulator</a>.</p>
       {
         tingkat.map((t) => (
           <div id={`tingkat-${t.n}`}>
@@ -26,7 +31,7 @@ const tingkat = [
               {semua
                 .filter((m) => m.data.tingkat === t.n)
                 .map((m) => (
-                  <a class="card" href={`/materi/${m.id}/`}>
+                  <a class="card" href={`/materi/${m.id}/`} data-bab={m.id}>
                     <h3>{m.data.judul}</h3>
                     <p>{m.data.ringkas}</p>
                     <span class="badge badge-green">{m.data.menit} menit baca</span>
@@ -38,4 +43,7 @@ const tingkat = [
       }
     </div>
   </section>
+  <script>
+    import '../../scripts/progres';
+  </script>
 </Base>

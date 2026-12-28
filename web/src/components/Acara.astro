@@ -8,7 +8,7 @@ const t = pecahTanggal(a.tanggal);
 const daftar = tautanAman(a.daftar);
 ---
 
-<article class="event" data-tanggal={a.tanggal} data-jenis={a.jenis} data-mode={a.mode}>
+<article class="event" id={`a-${a.id}`} data-tanggal={a.tanggal} data-jenis={a.jenis} data-mode={a.mode}>
   <div class="tgl" aria-hidden="true">
     <span class="hari">{t.d}</span>
     <span class="bulan">{t.bulanPendek} {t.y}</span>

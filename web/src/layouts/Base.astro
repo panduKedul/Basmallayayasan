@@ -3,16 +3,18 @@ import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource/amiri/400.css';
 import '@fontsource/amiri/700.css';
 import '../styles/global.css';
+import '../styles/gerak.css';
 
 interface Props {
   title: string;
   description?: string;
-  aktif?: 'beranda' | 'materi' | 'jadwal' | 'kalkulator';
+  aktif?: 'beranda' | 'materi' | 'latihan' | 'jadwal' | 'kalkulator';
 }
 const { title, description = 'Belajar ilmu waris (faraidh) dari dasar bersama Yayasan Basmalla.', aktif } = Astro.props;
 const nav = [
   { id: 'beranda', href: '/', label: 'Beranda' },
   { id: 'materi', href: '/materi/', label: 'Materi' },
+  { id: 'latihan', href: '/latihan/', label: 'Latihan' },
   { id: 'jadwal', href: '/jadwal/', label: 'Jadwal' },
   { id: 'kalkulator', href: '/kalkulator/', label: 'Kalkulator' },
 ];
