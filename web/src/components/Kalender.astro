@@ -1,0 +1,53 @@
+---
+import { acara, tautanAman, tautanKalender, langgananSemua } from '../lib/jadwal';
+import libur from '../data/libur.json';
+import { URL_INDUK } from '../data/situs';
+
+interface Props {
+  /** Mode ringkas: satu bulan, tanpa navigasi, tombol detail menuju Basmalla Center. */
+  ringkas?: boolean;
+}
+const { ringkas = false } = Astro.props;
+
+// Data untuk kalender interaktif; tautan pendaftaran sudah disaring (hanya https).
+// Berkas .ics memakai alamat penuh supaya tetap benar bila kalender ditampilkan di situs modul.
+const dataKalender = acara.map((a) => {
+  const k = tautanKalender(a);
+  return {
+    id: a.id, judul: a.judul, jenis: a.jenis, tanggal: a.tanggal, mulai: a.mulai, selesai: a.selesai,
+    tempat: a.tempat, mode: a.mode, pemateri: a.pemateri, daftar: tautanAman(a.daftar), contoh: a.contoh === true,
+    kal: { google: k.google, apple: k.apple, outlook: k.outlook, ics: k.icsAbsolut },
+  };
+});
+const dasar = ringkas ? `${URL_INDUK}/jadwal/` : '';
+---
+
+<div class={ringkas ? 'kal kal-ringkas' : 'kal'} id="kal" data-acara={JSON.stringify(dataKalender)} data-libur={JSON.stringify(libur)} data-ringkas={ringkas ? '1' : ''} data-dasar={dasar}>
+  <div class="kal-bar">
+    {!ringkas && <button class="kal-btn" type="button" id="kal-prev" aria-label="Bulan sebelumnya">‹</button>}
+    <h2 id="kal-judul" aria-live="polite">Kalender</h2>
+    {!ringkas && <button class="kal-btn" type="button" id="kal-next" aria-label="Bulan berikutnya">›</button>}
+    {!ringkas && <button class="kal-btn" type="button" id="kal-hariini">Hari ini</button>}
+    {ringkas && <a class="btn btn-primary btn-sm" href={`${URL_INDUK}/jadwal/`}>Kalender lengkap</a>}
+  </div>
+  <div class="kal-nama" aria-hidden="true">
+    <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Ahad</span>
+  </div>
+  <div class="kal-grid" id="kal-grid"></div>
+  <p class="kal-legend">
+    <span><i></i>Kajian</span><span><i class="sem"></i>Seminar</span><span><i class="lib"></i>Libur nasional</span><span><i class="cut"></i>Cuti bersama</span>
+  </p>
+  {
+    !ringkas && (
+      <>
+        <p class="kal-legend">Arahkan kursor (atau ketuk) pada acara untuk melihat ringkasannya. Hari libur mengikuti SKB 3 Menteri 2026 dan 2027.</p>
+        <div class="langganan">
+          <strong>Langganan semua jadwal kajian:</strong>
+          <a class="btn btn-ghost btn-sm" href={langgananSemua.google} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <a class="btn btn-ghost btn-sm" href={langgananSemua.apple}>Apple Calendar</a>
+          <a class="btn btn-ghost btn-sm" href={langgananSemua.ics} download>Unduh .ics</a>
+        </div>
+      </>
+    )
+  }
+</div>

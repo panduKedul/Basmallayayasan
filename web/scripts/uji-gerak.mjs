@@ -36,9 +36,19 @@ for (const [nama, ukuran] of [['desktop', { width: 1280, height: 900 }], ['hp', 
     cek(`${nama}: 6 lencana melayang`, (await page.locator('.melayang').count()) === 6);
     const brand = await page.locator('a.brand').getAttribute('href');
     cek(`${nama}: logo menuju domain utama`, brand.startsWith('https://') && !brand.includes('basmallawaris'));
-    const jadwal = await page.locator('nav.nav a', { hasText: 'Jadwal' }).getAttribute('href');
-    cek(`${nama}: menu Jadwal menuju Basmalla Center`, jadwal.endsWith('/jadwal/') && jadwal.startsWith('https://'));
+    cek(`${nama}: menu Jadwal disembunyikan di situs modul`, (await page.locator('nav.nav a', { hasText: 'Jadwal' }).count()) === 0);
+    cek(`${nama}: kalender ringkas satu bulan di beranda`, (await page.locator('.kal-ringkas').count()) === 1 && (await page.locator('#kal-next').count()) === 0);
+    cek(`${nama}: tombol menuju kalender lengkap`, ((await page.locator('.kal-ringkas a', { hasText: 'Kalender lengkap' }).getAttribute('href')) ?? '').endsWith('/jadwal/'));
+    const pilW = page.locator('.kal-ringkas .pil').first();
+    await pilW.scrollIntoViewIfNeeded();
+    if (nama === 'desktop') await pilW.hover();
+    else await pilW.dispatchEvent('click');
+    await page.waitForSelector('.kal-pop:not([hidden])');
+    const det = await page.locator('.kal-pop a', { hasText: 'Detail' }).getAttribute('href');
+    cek(`${nama}: Detail menuju Basmalla Center`, det.startsWith('https://') && det.includes('/jadwal/#a-'));
+    await page.screenshot({ path: `${keluar}/waris-kalender-${nama}.png` });
   } else {
+    cek(`${nama}: menu Modul disembunyikan`, (await page.locator('nav.nav a', { hasText: 'Modul' }).count()) === 0);
     cek(`${nama}: kartu modul tampil`, (await page.locator('#modul .card').count()) === 2);
     cek(`${nama}: kajian terdekat di beranda induk`, (await page.locator('#daftar-acara .event').count()) >= 1);
 

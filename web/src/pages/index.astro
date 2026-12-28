@@ -6,6 +6,7 @@ import { acara } from '../lib/jadwal';
 import { qna } from '../data/qna';
 import vektor from '../data/vektor.json';
 import BerandaInduk from '../components/BerandaInduk.astro';
+import Kalender from '../components/Kalender.astro';
 import { MODUL, URL_INDUK } from '../data/situs';
 
 const materi = await getCollection('materi');
@@ -159,10 +160,11 @@ const terdekat = acara;
 
   <section>
     <div class="container">
-      <div class="note">
-        <strong>Mau bertanya langsung kepada ustadz?</strong> Jadwal kajian dan seminar ada di Basmalla Center.
-        <a class="btn btn-primary btn-sm" href={`${URL_INDUK}/jadwal/`}>Lihat jadwal kajian</a>
+      <div class="section-head">
+        <h2>Kajian bulan ini</h2>
+        <p>Ingin bertanya langsung kepada ustadz? Jadwal lengkapnya ada di Basmalla Center.</p>
       </div>
+      <Kalender ringkas />
     </div>
   </section>
 
@@ -187,6 +189,7 @@ const terdekat = acara;
 
   <script>
     import '../scripts/jadwal';
+    import '../scripts/kalender';
     import '../scripts/beranda';
   </script>
 </Base>

@@ -623,3 +623,13 @@
     transform: none;
   }
 }
+
+.kal-ringkas {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 720px) {
+  .kal-ringkas .kal-sel {
+    min-height: 5rem;
+  }
+}

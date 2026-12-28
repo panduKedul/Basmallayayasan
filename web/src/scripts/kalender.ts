@@ -51,6 +51,8 @@ if (kal && grid) {
   } catch {
     libur = [];
   }
+  const ringkas = kal.dataset.ringkas === '1';
+  const dasar = kal.dataset.dasar ?? '';
   const hariIni = hariIniWib();
   const pertama = semua.find((a) => a.tanggal >= hariIni) ?? semua[0];
   const awal = (pertama?.tanggal ?? hariIni).split('-').map(Number) as [number, number, number];
@@ -100,19 +102,23 @@ if (kal && grid) {
       aksi.append(ikut);
     } else {
       const ikut = el('a', 'btn btn-primary btn-sm', 'Ikut kajian');
-      ikut.href = `#a-${a.id}`;
-      ikut.addEventListener('click', () => {
-        tutup();
-        sorot(a.id);
-      });
+      ikut.href = `${dasar}#a-${a.id}`;
+      if (!dasar) {
+        ikut.addEventListener('click', () => {
+          tutup();
+          sorot(a.id);
+        });
+      }
       aksi.append(ikut);
     }
     const detail = el('a', 'btn btn-ghost btn-sm', 'Detail');
-    detail.href = `#a-${a.id}`;
-    detail.addEventListener('click', () => {
-      tutup();
-      sorot(a.id);
-    });
+    detail.href = `${dasar}#a-${a.id}`;
+    if (!dasar) {
+      detail.addEventListener('click', () => {
+        tutup();
+        sorot(a.id);
+      });
+    }
     aksi.append(detail);
     pop.append(aksi);
     const menu = el('details', 'tambah-kal');

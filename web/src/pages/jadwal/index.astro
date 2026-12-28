@@ -1,14 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AcaraKartu from '../../components/Acara.astro';
-import { acara, tautanAman, tautanKalender, langgananSemua } from '../../lib/jadwal';
-import libur from '../../data/libur.json';
-
-// Data untuk kalender interaktif; tautan pendaftaran sudah disaring (hanya https).
-const dataKalender = acara.map((a) => ({
-  id: a.id, judul: a.judul, jenis: a.jenis, tanggal: a.tanggal, mulai: a.mulai, selesai: a.selesai,
-  tempat: a.tempat, mode: a.mode, pemateri: a.pemateri, daftar: tautanAman(a.daftar), contoh: a.contoh === true, kal: tautanKalender(a),
-}));
+import { acara } from '../../lib/jadwal';
+import Kalender from '../../components/Kalender.astro';
 ---
 
 <Base title="Jadwal" description="Jadwal kajian dan seminar ilmu waris Basmalla Center." aktif="jadwal">
@@ -17,28 +11,7 @@ const dataKalender = acara.map((a) => ({
       <h1>Jadwal kajian dan seminar</h1>
       <p class="small">Tanyakan kasus nyata Anda langsung kepada pemateri. Jadwal diperbarui oleh tim yayasan.</p>
 
-      <div class="kal" id="kal" data-acara={JSON.stringify(dataKalender)} data-libur={JSON.stringify(libur)}>
-        <div class="kal-bar">
-          <button class="kal-btn" type="button" id="kal-prev" aria-label="Bulan sebelumnya">‹</button>
-          <h2 id="kal-judul" aria-live="polite">Kalender</h2>
-          <button class="kal-btn" type="button" id="kal-next" aria-label="Bulan berikutnya">›</button>
-          <button class="kal-btn" type="button" id="kal-hariini">Hari ini</button>
-        </div>
-        <div class="kal-nama" aria-hidden="true">
-          <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Ahad</span>
-        </div>
-        <div class="kal-grid" id="kal-grid"></div>
-        <p class="kal-legend">
-          <span><i></i>Kajian</span><span><i class="sem"></i>Seminar</span><span><i class="lib"></i>Libur nasional</span><span><i class="cut"></i>Cuti bersama</span>
-        </p>
-        <p class="kal-legend">Arahkan kursor (atau ketuk) pada acara untuk melihat ringkasannya. Hari libur mengikuti SKB 3 Menteri 2026 dan 2027.</p>
-        <div class="langganan">
-          <strong>Langganan semua jadwal kajian:</strong>
-          <a class="btn btn-ghost btn-sm" href={langgananSemua.google} target="_blank" rel="noopener noreferrer">Google Calendar</a>
-          <a class="btn btn-ghost btn-sm" href={langgananSemua.apple}>Apple Calendar</a>
-          <a class="btn btn-ghost btn-sm" href={langgananSemua.ics} download>Unduh .ics</a>
-        </div>
-      </div>
+      <Kalender />
       <noscript><p class="note">Kalender butuh JavaScript. Daftar acara tetap tersedia di bawah.</p></noscript>
 
       <h2>Daftar acara</h2>
