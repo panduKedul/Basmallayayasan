@@ -11,6 +11,14 @@ interface Ac {
   pemateri: string;
   daftar: string | null;
   contoh: boolean;
+  kal: { google: string; apple: string; outlook: string; ics: string };
+}
+
+interface Libur {
+  tanggal: string;
+  nama: string;
+  jenis: 'nasional' | 'cuti';
+  agama?: string;
 }
 
 const kal = document.getElementById('kal');
@@ -36,6 +44,12 @@ if (kal && grid) {
     semua = JSON.parse(kal.dataset.acara ?? '[]') as Ac[];
   } catch {
     semua = [];
+  }
+  let libur: Libur[] = [];
+  try {
+    libur = JSON.parse(kal.dataset.libur ?? '[]') as Libur[];
+  } catch {
+    libur = [];
   }
   const hariIni = hariIniWib();
   const pertama = semua.find((a) => a.tanggal >= hariIni) ?? semua[0];
@@ -101,6 +115,25 @@ if (kal && grid) {
     });
     aksi.append(detail);
     pop.append(aksi);
+    const menu = el('details', 'tambah-kal');
+    menu.append(el('summary', 'btn btn-ghost btn-sm', 'Tambah ke kalender'));
+    const isi = el('div', 'tambah-menu');
+    const tambah = (teks: string, href: string, baru: boolean, unduh = false) => {
+      const l = el('a', undefined, teks);
+      l.href = href;
+      if (baru) {
+        l.target = '_blank';
+        l.rel = 'noopener noreferrer';
+      }
+      if (unduh) l.setAttribute('download', '');
+      isi.append(l);
+    };
+    tambah('Google Calendar', a.kal.google, true);
+    tambah('Apple Calendar (iPhone, Mac)', a.kal.apple, false);
+    tambah('Outlook', a.kal.outlook, true);
+    tambah('Unduh berkas .ics', a.kal.ics, false, true);
+    menu.append(isi);
+    pop.append(menu);
     if (!a.daftar) pop.append(el('p', 'small', 'Tautan pendaftaran belum dibuka. Tombol membawa ke keterangan lengkap di bawah.'));
   }
 
@@ -167,8 +200,14 @@ if (kal && grid) {
       if (m < 0) { m = 11; y--; }
       if (m > 11) { m = 0; y++; }
       const tgl = iso(y, m, d);
-      const sel = el('div', `kal-sel${luar ? ' luar' : ''}${tgl === hariIni ? ' hari-ini' : ''}`);
+      const sel = el('div', `kal-sel${luar ? ' luar' : ''}${tgl === hariIni ? ' hari-ini' : ''}${i % 7 === 6 ? ' minggu' : ''}`);
       sel.append(el('span', 'no', String(d)));
+      for (const h of libur.filter((x) => x.tanggal === tgl)) {
+        sel.classList.add(h.jenis === 'cuti' ? 'cuti' : 'libur');
+        const lb = el('span', `lib-nama ${h.jenis}`, h.nama);
+        lb.title = `${h.jenis === 'cuti' ? 'Cuti bersama' : 'Libur nasional'}: ${h.nama}`;
+        sel.append(lb);
+      }
       for (const a of semua.filter((x) => x.tanggal === tgl)) {
         const b = el('button', `pil ${a.jenis}`);
         b.type = 'button';

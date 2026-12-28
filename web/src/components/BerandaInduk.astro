@@ -1,6 +1,8 @@
 ---
 import vektor from '../data/vektor.json';
 import { URL_WARIS } from '../data/situs';
+import AcaraKartu from './Acara.astro';
+import { acara } from '../lib/jadwal';
 
 const b = vektor.basmalah.bounds;
 const viewBasmalah = `${b[0] - 40} ${b[1] - 40} ${b[2] - b[0] + 80} ${b[3] - b[1] + 80}`;
@@ -79,6 +81,19 @@ const viewBasmalah = `${b[0] - 40} ${b[1] - 40} ${b[2] - b[0] + 80} ${b[3] - b[1
         <span class="badge">Segera</span>
       </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <h2>Kajian terdekat</h2>
+      <a class="btn btn-ghost btn-sm" href="/jadwal/">Buka kalender lengkap</a>
+    </div>
+    <div class="events" id="daftar-acara" data-batas="3">
+      {acara.map((a) => <AcaraKartu a={a} />)}
+    </div>
+    <p id="kosong" class="small" hidden>Belum ada jadwal mendatang.</p>
   </div>
 </section>
 

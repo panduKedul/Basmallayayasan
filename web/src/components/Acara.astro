@@ -1,5 +1,6 @@
 ---
 import { pecahTanggal, tautanAman, type Acara } from '../lib/jadwal';
+import TambahKalender from './TambahKalender.astro';
 interface Props {
   a: Acara;
 }
@@ -27,7 +28,7 @@ const daftar = tautanAman(a.daftar);
     </p>
     <div class="actions actions-flat">
       {daftar && <a class="btn btn-primary btn-sm" href={daftar} rel="noopener noreferrer">Daftar</a>}
-      <a class="btn btn-ghost btn-sm" href={`/jadwal/${a.id}.ics`} download>Tambah ke kalender</a>
+      <TambahKalender a={a} />
     </div>
   </div>
 </article>

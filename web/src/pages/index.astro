@@ -6,7 +6,7 @@ import { acara } from '../lib/jadwal';
 import { qna } from '../data/qna';
 import vektor from '../data/vektor.json';
 import BerandaInduk from '../components/BerandaInduk.astro';
-import { MODUL } from '../data/situs';
+import { MODUL, URL_INDUK } from '../data/situs';
 
 const materi = await getCollection('materi');
 const tingkat = [
@@ -159,14 +159,10 @@ const terdekat = acara;
 
   <section>
     <div class="container">
-      <div class="section-head">
-        <h2>Kajian terdekat</h2>
-        <a class="btn btn-ghost btn-sm" href="/jadwal/">Lihat semua jadwal</a>
+      <div class="note">
+        <strong>Mau bertanya langsung kepada ustadz?</strong> Jadwal kajian dan seminar ada di Basmalla Center.
+        <a class="btn btn-primary btn-sm" href={`${URL_INDUK}/jadwal/`}>Lihat jadwal kajian</a>
       </div>
-      <div class="events" id="daftar-acara" data-batas="3">
-        {terdekat.map((a) => <AcaraKartu a={a} />)}
-      </div>
-      <p id="kosong" class="small" hidden>Belum ada jadwal mendatang.</p>
     </div>
   </section>
 

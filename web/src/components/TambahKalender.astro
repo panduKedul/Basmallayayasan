@@ -1,0 +1,18 @@
+---
+import { tautanKalender, type Acara } from '../lib/jadwal';
+interface Props {
+  a: Acara;
+}
+const { a } = Astro.props;
+const t = tautanKalender(a);
+---
+
+<details class="tambah-kal">
+  <summary class="btn btn-ghost btn-sm">Tambah ke kalender</summary>
+  <div class="tambah-menu">
+    <a href={t.google} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+    <a href={t.apple}>Apple Calendar (iPhone, Mac)</a>
+    <a href={t.outlook} target="_blank" rel="noopener noreferrer">Outlook</a>
+    <a href={t.ics} download>Unduh berkas .ics</a>
+  </div>
+</details>

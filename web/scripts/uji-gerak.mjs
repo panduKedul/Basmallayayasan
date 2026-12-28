@@ -1,10 +1,12 @@
 // Uji beranda bergerak dan kalender jadwal interaktif.
-// Pemakaian: node scripts/uji-gerak.mjs <folder-keluaran> [alamat-dasar]
+// Pemakaian: UJI_MODUL=waris|induk node scripts/uji-gerak.mjs <folder-keluaran> [alamat-dasar]
+// (sesuaikan dengan PUBLIC_MODUL saat build: waris = modul waris, induk = Basmalla Center)
 import { chromium } from 'playwright-core';
 import { mkdirSync } from 'node:fs';
 
 const keluar = process.argv[2];
 const dasar = process.argv[3] ?? 'http://localhost:4321';
+const mode = process.env.UJI_MODUL ?? 'waris';
 mkdirSync(keluar, { recursive: true });
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 const gagal = [];
@@ -19,38 +21,58 @@ for (const [nama, ukuran] of [['desktop', { width: 1280, height: 900 }], ['hp', 
   const galat = [];
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && galat.push(m.text()));
   page.on('pageerror', (e) => galat.push(e.message));
+  const lebarOk = async (label) => cek(`${nama}: ${label} tanpa scroll horizontal`, (await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 1);
 
   await page.goto(dasar + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(4800);
   cek(`${nama}: bismillah tergambar`, (await page.locator('.tulis-basmalah .tulis').evaluate((e) => getComputedStyle(e).fillOpacity)) === '1');
-  cek(`${nama}: 6 lencana melayang`, (await page.locator('.melayang').count()) === 6);
-  await page.screenshot({ path: `${keluar}/beranda-${nama}.png` });
+  await page.screenshot({ path: `${keluar}/beranda-${mode}-${nama}.png` });
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForTimeout(900);
   cek(`${nama}: bagian muncul saat gulir`, (await page.locator('main > section.reveal.masuk').count()) >= 2);
-  const sw = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  cek(`${nama}: beranda tanpa scroll horizontal`, sw <= 1);
+  await lebarOk('beranda');
 
-  await page.goto(dasar + '/jadwal/', { waitUntil: 'networkidle' });
-  cek(`${nama}: kalender menampilkan 2 acara`, (await page.locator('.pil').count()) === 2);
-  const pil = page.locator('.pil').first();
-  if (nama === 'desktop') await pil.hover();
-  else await pil.dispatchEvent('click');
-  await page.waitForSelector('.kal-pop:not([hidden])');
-  cek(`${nama}: popover muncul`, await page.locator('.kal-pop').isVisible());
-  cek(`${nama}: tombol Ikut kajian`, (await page.locator('.kal-pop a', { hasText: 'Ikut kajian' }).count()) === 1);
-  await page.screenshot({ path: `${keluar}/jadwal-${nama}.png` });
-  if (nama === 'desktop') {
-    await page.locator('.kal-pop').hover();
-    await page.waitForTimeout(500);
-    cek(`${nama}: popover bertahan saat kursor di dalamnya`, await page.locator('.kal-pop').isVisible());
+  if (mode === 'waris') {
+    cek(`${nama}: 6 lencana melayang`, (await page.locator('.melayang').count()) === 6);
+    const brand = await page.locator('a.brand').getAttribute('href');
+    cek(`${nama}: logo menuju domain utama`, brand.startsWith('https://') && !brand.includes('basmallawaris'));
+    const jadwal = await page.locator('nav.nav a', { hasText: 'Jadwal' }).getAttribute('href');
+    cek(`${nama}: menu Jadwal menuju Basmalla Center`, jadwal.endsWith('/jadwal/') && jadwal.startsWith('https://'));
+  } else {
+    cek(`${nama}: kartu modul tampil`, (await page.locator('#modul .card').count()) === 2);
+    cek(`${nama}: kajian terdekat di beranda induk`, (await page.locator('#daftar-acara .event').count()) >= 1);
+
+    await page.goto(dasar + '/jadwal/', { waitUntil: 'networkidle' });
+    cek(`${nama}: kalender menampilkan 2 acara`, (await page.locator('.pil').count()) === 2);
+    cek(`${nama}: libur nasional Januari 2027 ditandai`, (await page.locator('.kal-sel.libur').count()) === 2);
+    if (nama === 'desktop') cek(`${nama}: nama libur terlihat`, (await page.locator('.lib-nama').first().textContent()).includes('Tahun Baru'));
+    const pil = page.locator('.pil').first();
+    if (nama === 'desktop') await pil.hover();
+    else await pil.dispatchEvent('click');
+    await page.waitForSelector('.kal-pop:not([hidden])');
+    cek(`${nama}: popover muncul`, await page.locator('.kal-pop').isVisible());
+    cek(`${nama}: tombol Ikut kajian`, (await page.locator('.kal-pop a', { hasText: 'Ikut kajian' }).count()) === 1);
+    await page.locator('.kal-pop summary').dispatchEvent('click');
+    const google = await page.locator('.kal-pop a', { hasText: 'Google Calendar' }).getAttribute('href');
+    cek(`${nama}: tautan Google Calendar terisi (17 Jan 2027 09.00 WIB = 02.00 UTC)`, google.startsWith('https://calendar.google.com/calendar/render?action=TEMPLATE') && google.includes('dates=20270117T020000Z%2F20270117T040000Z'));
+    const apple = await page.locator('.kal-pop a', { hasText: 'Apple Calendar' }).getAttribute('href');
+    cek(`${nama}: tautan Apple Calendar webcal`, apple.startsWith('webcal://') && apple.endsWith('contoh-kajian-dasar.ics'));
+    await page.screenshot({ path: `${keluar}/jadwal-${nama}.png` });
+    if (nama === 'desktop') {
+      await page.locator('.kal-pop').hover();
+      await page.waitForTimeout(500);
+      cek(`${nama}: popover bertahan saat kursor di dalamnya`, await page.locator('.kal-pop').isVisible());
+    }
+    await page.keyboard.press('Escape');
+    cek(`${nama}: Esc menutup`, await page.locator('.kal-pop').isHidden());
+    await page.locator('#kal-next').dispatchEvent('click');
+    cek(`${nama}: bulan berikutnya`, (await page.textContent('#kal-judul')).includes('Februari'));
+    cek(`${nama}: Imlek 2027 ditandai libur dan cuti`, (await page.locator('.kal-sel.libur, .kal-sel.cuti').count()) === 2);
+    await lebarOk('jadwal');
+
+    const ics = await (await ctx.request.get(dasar + '/jadwal/semua.ics')).text();
+    cek(`${nama}: langganan semua.ics memuat 2 acara`, (ics.match(/BEGIN:VEVENT/g) ?? []).length === 2 && ics.includes('DTSTART:20270117T020000Z'));
   }
-  await page.keyboard.press('Escape');
-  cek(`${nama}: Esc menutup`, await page.locator('.kal-pop').isHidden());
-  await page.locator('#kal-next').dispatchEvent('click');
-  cek(`${nama}: bulan berikutnya`, (await page.textContent('#kal-judul')).includes('Februari'));
-  const sw2 = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  cek(`${nama}: jadwal tanpa scroll horizontal`, sw2 <= 1);
 
   cek(`${nama}: tanpa galat konsol`, galat.length === 0);
   if (galat.length) console.log(galat);

@@ -5,13 +5,14 @@ import { fileURLToPath } from 'node:url';
 
 const induk = process.env.PUBLIC_MODUL === 'induk';
 
-// Mode induk: hanya beranda yang diterbitkan. Halaman modul dibuang dari hasil build (modul hidup di situsnya sendiri).
+// Satu repositori, dua situs: mode induk (Basmalla Center) memuat beranda + jadwal; mode waris memuat modul waris.
+// Halaman yang bukan milik mode itu dibuang dari hasil build.
 const hanyaInduk = {
-  name: 'hanya-induk',
+  name: 'pisah-situs',
   hooks: {
     'astro:build:done': ({ dir }) => {
-      if (!induk) return;
-      for (const d of ['materi', 'jadwal', 'kalkulator', 'latihan']) rmSync(fileURLToPath(new URL(d, dir)), { recursive: true, force: true });
+      const buang = induk ? ['materi', 'kalkulator', 'latihan'] : ['jadwal'];
+      for (const d of buang) rmSync(fileURLToPath(new URL(d, dir)), { recursive: true, force: true });
     },
   },
 };

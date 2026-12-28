@@ -10,15 +10,16 @@ mkdirSync(keluar, { recursive: true });
 
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 const laporan = [];
-const halaman = [
+const mode = process.env.UJI_MODUL ?? 'waris'; // waris | induk (sesuai PUBLIC_MODUL saat build)
+const halamanWaris = [
   ['beranda', '/'],
   ['materi', '/materi/'],
   ['bab-ashabah', '/materi/ashabah/'],
   ['bab-furudh', '/materi/bagian-pasti-furudh/'],
-  ['jadwal', '/jadwal/'],
   ['kalkulator', '/kalkulator/'],
   ['latihan', '/latihan/'],
 ];
+const halaman = mode === 'induk' ? [['beranda', '/'], ['jadwal', '/jadwal/']] : halamanWaris;
 const layar = [
   ['hp', { width: 375, height: 800 }],
   ['desktop', { width: 1280, height: 900 }],
@@ -44,6 +45,13 @@ for (const tema of ['light', 'dark']) {
     }
     await ctx.close();
   }
+}
+
+if (mode === 'induk') {
+  await browser.close();
+  const bermasalahInduk = laporan.filter((l) => l.masalah && l.masalah.length);
+  console.log(JSON.stringify({ total: laporan.length, bermasalah: bermasalahInduk }, null, 1));
+  process.exit(bermasalahInduk.length ? 1 : 0);
 }
 
 // Uji kalkulator

@@ -1,4 +1,5 @@
 import data from '../data/jadwal.json';
+import { URL_INDUK } from '../data/situs';
 
 export interface Acara {
   id: string;
@@ -38,7 +39,7 @@ export function tautanAman(u: string): string | null {
 
 const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
-function utc(iso: string, jam: string): string {
+export function utc(iso: string, jam: string): string {
   const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
   const [hh, mm] = jam.split(':').map(Number) as [number, number];
   const t = new Date(Date.UTC(y, m - 1, d, hh - 7, mm)); // WIB = UTC+7
@@ -46,12 +47,8 @@ function utc(iso: string, jam: string): string {
   return `${t.getUTCFullYear()}${p(t.getUTCMonth() + 1)}${p(t.getUTCDate())}T${p(t.getUTCHours())}${p(t.getUTCMinutes())}00Z`;
 }
 
-export function buatIcs(a: Acara): string {
-  const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Basmalla Center//Jadwal//ID',
-    'CALSCALE:GREGORIAN',
+function blokAcara(a: Acara): string[] {
+  return [
     'BEGIN:VEVENT',
     `UID:${a.id}@basmalla`,
     `DTSTAMP:${utc(a.tanggal, '00:00')}`,
@@ -59,9 +56,48 @@ export function buatIcs(a: Acara): string {
     `DTEND:${utc(a.tanggal, a.selesai)}`,
     `SUMMARY:${esc(a.judul)}`,
     `LOCATION:${esc(a.tempat)}`,
-    `DESCRIPTION:${esc(`Pemateri: ${a.pemateri}`)}`,
+    `DESCRIPTION:${esc(`Pemateri: ${a.pemateri}\nInfo: ${URL_INDUK}/jadwal/`)}`,
     'END:VEVENT',
-    'END:VCALENDAR',
   ];
-  return lines.join('\r\n') + '\r\n';
 }
+
+function bungkusIcs(isi: string[], nama: string): string {
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Basmalla Center//Jadwal//ID', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${esc(nama)}`, 'X-WR-TIMEZONE:Asia/Jakarta', ...isi, 'END:VCALENDAR'].join('\r\n') + '\r\n';
+}
+
+export function buatIcs(a: Acara): string {
+  return bungkusIcs(blokAcara(a), a.judul);
+}
+
+/** Satu berkas berisi semua acara, untuk langganan kalender (Google/Apple). */
+export function buatIcsSemua(daftar: Acara[]): string {
+  return bungkusIcs(daftar.flatMap(blokAcara), 'Jadwal Kajian Basmalla Center');
+}
+
+const hostInduk = URL_INDUK.replace(/^https:\/\//, '');
+
+/** Tautan tambah-ke-kalender. Google membuka formulir acara yang sudah terisi; Apple/Outlook memakai berkas .ics. */
+export function tautanKalender(a: Acara) {
+  const q = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: a.judul,
+    dates: `${utc(a.tanggal, a.mulai)}/${utc(a.tanggal, a.selesai)}`,
+    details: `Pemateri: ${a.pemateri}\nInfo: ${URL_INDUK}/jadwal/`,
+    location: a.tempat,
+    ctz: 'Asia/Jakarta',
+  });
+  const ics = `${URL_INDUK}/jadwal/${a.id}.ics`;
+  return {
+    google: `https://calendar.google.com/calendar/render?${q.toString()}`,
+    apple: `webcal://${hostInduk}/jadwal/${a.id}.ics`,
+    outlook: `https://outlook.live.com/calendar/0/deeplink/compose?${new URLSearchParams({ path: '/calendar/action/compose', rru: 'addevent', subject: a.judul, startdt: `${a.tanggal}T${a.mulai}:00+07:00`, enddt: `${a.tanggal}T${a.selesai}:00+07:00`, location: a.tempat, body: `Pemateri: ${a.pemateri}` }).toString()}`,
+    ics: `/jadwal/${a.id}.ics`,
+    icsAbsolut: ics,
+  };
+}
+
+export const langgananSemua = {
+  google: `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(`webcal://${hostInduk}/jadwal/semua.ics`)}`,
+  apple: `webcal://${hostInduk}/jadwal/semua.ics`,
+  ics: '/jadwal/semua.ics',
+};

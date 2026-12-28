@@ -208,3 +208,28 @@ Buka beranda, `/materi/`, `/jadwal/`, `/kalkulator/`; hitung satu kasus contoh; 
 - Kedua situs memakai repo `panduKedul/Basmallayayasan` branch `main` dan `netlify.toml` yang sama; satu push membangun keduanya.
 - Mode induk hanya menerbitkan beranda (folder materi, jadwal, kalkulator, latihan dibuang saat build, lihat `web/astro.config.mjs`).
 - Alamat modul diatur di `web/src/data/situs.ts`. Modul baru: tambah situs Netlify baru, kartu di `BerandaInduk.astro`.
+
+### 16.1 Pembagian isi (2026-12-28)
+- **Basmalla Center** (`basmallacenter.netlify.app`): beranda induk, **Jadwal** (kalender interaktif), langganan kalender, dan nanti akun/pembayaran.
+- **Modul waris** (`basmallawaris.netlify.app`): materi, kalkulator, latihan. Menu "Jadwal" di sana menuju Basmalla Center.
+
+### 16.2 Jadwal dan kalender
+- Kalender bulanan memuat acara kajian dan **hari libur Indonesia**: libur nasional dan cuti bersama, termasuk hari besar agama (Islam, Kristen, Hindu, Buddha, Konghucu). Sumber tunggal: `web/src/data/libur.json`, disalin dari SKB 3 Menteri 2026 (No. 1497/2025, 2/2025, 5/2025) dan 2027 (No. 1205/2026, 3/2026, 2/2026), halaman Setneg. Tahun berikutnya: tambah baris setelah SKB terbit (biasanya September).
+- Tombol **Tambah ke kalender** per acara: Google Calendar (formulir terisi), Apple Calendar (`webcal://`, membuka aplikasi Kalender di iPhone/Mac), Outlook web, dan unduh `.ics`. Ada juga **langganan semua jadwal** (`/jadwal/semua.ics`) yang ikut memperbarui kalender pengguna saat jadwal berubah.
+- Hari besar Islam non-libur (awal Ramadan, Nuzulul Quran, dan lain-lain) belum dimuat karena tanggalnya menunggu sidang isbat Kemenag.
+
+## 17. Rencana: login, pendaftaran, dan pembayaran (belum dibangun)
+
+Tombol "Ikut kajian" saat ini membuka tautan pendaftaran eksternal bila ada, atau keterangan acara. Rencana berikutnya:
+
+1. **Akun pengguna** (daftar, masuk, lupa kata sandi, masuk dengan Google).
+2. **Pendaftaran acara di dalam situs**: pengguna masuk, klik "Ikut kajian", kuota dan daftar peserta tercatat; acara berbayar mengarah ke pembayaran.
+3. **Pembayaran** lewat penyedia pembayaran Indonesia (misalnya Midtrans atau Xendit: QRIS, transfer, e-wallet). Situs tidak menyimpan data kartu; hanya status pesanan.
+4. **Riwayat dan tiket**: halaman "Acara saya", tiket dengan kode, pengingat otomatis, dan acara yang diikuti masuk otomatis ke kalender pengguna.
+5. **Panel pengurus** untuk mengelola jadwal, peserta, dan laporan pembayaran, menggantikan penyuntingan `jadwal.json`.
+
+Konsekuensi teknis yang perlu diputuskan sebelum membangun:
+- Situs sekarang statis tanpa server dan tanpa data pribadi (nilai jual: aman dan murah). Akun dan pembayaran butuh backend (opsi: Supabase atau Firebase untuk akun dan basis data, fungsi serverless Netlify untuk webhook pembayaran).
+- Hanya Basmalla Center yang memegang akun dan pembayaran; situs modul cukup membaca status masuk dari domain utama (perlu keputusan cookie lintas subdomain atau domain khusus, karena `netlify.app` tidak berbagi cookie).
+- Kewajiban data pribadi (UU PDP): kebijakan privasi, persetujuan, hak hapus data. Pengujian keamanan (Strix) wajib diulang karena permukaan serangan membesar.
+- Disarankan memakai domain sendiri (misalnya `basmallacenter.id` dengan `waris.basmallacenter.id`) sebelum akun dan pembayaran, agar login berlaku di semua modul.
