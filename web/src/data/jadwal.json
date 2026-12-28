@@ -6,10 +6,13 @@
     "tanggal": "2027-01-17",
     "mulai": "09:00",
     "selesai": "11:00",
-    "tempat": "Lokasi diisi tim (contoh)",
+    "tempat": "Lokasi diisi tim",
     "mode": "luring",
     "pemateri": "Nama pemateri diisi tim",
-    "daftar": "",
+    "deskripsi": "Pengenalan siapa saja ahli waris, bagian pasti, dan cara membaca hasil kalkulator waris. Cocok untuk pemula.",
+    "biaya": 0,
+    "kuota": 0,
+    "foto": "",
     "contoh": true
   },
   {
@@ -19,10 +22,13 @@
     "tanggal": "2027-01-31",
     "mulai": "13:00",
     "selesai": "15:30",
-    "tempat": "Daring, tautan diisi tim (contoh)",
+    "tempat": "Daring, tautan dikirim setelah mendaftar",
     "mode": "daring",
     "pemateri": "Nama pemateri diisi tim",
-    "daftar": "",
+    "deskripsi": "Membahas urutan hak atas harta: biaya jenazah, hutang, wasiat, lalu pembagian waris, dengan studi kasus keluarga.",
+    "biaya": 50000,
+    "kuota": 100,
+    "foto": "",
     "contoh": true
   }
 ]

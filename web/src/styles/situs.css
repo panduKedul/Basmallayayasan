@@ -1,0 +1,355 @@
+/* Footer profesional, banner acara, formulir pendaftaran. Dimuat setelah global.css dan gerak.css. */
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.foot-grid {
+  display: grid;
+  gap: 2rem;
+  padding-block: 2.75rem 2rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .foot-grid {
+    grid-template-columns: 1.4fr 0.8fr 1.2fr 1.2fr;
+  }
+}
+
+.site-footer h2 {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 0.9rem;
+}
+
+.site-footer p {
+  margin: 0 0 0.75rem;
+}
+
+.site-footer .brand {
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+}
+
+.foot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+  text-decoration-color: transparent;
+  transition: color 0.15s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--primary);
+  text-decoration-color: currentColor;
+}
+
+.foot-pic {
+  color: var(--ink);
+}
+
+.foot-pic strong {
+  display: inline-block;
+  margin-bottom: 0.1rem;
+}
+
+.kontak li {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.kontak .lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.kontak .kosong {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.sosial {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.sosial a,
+.sosial .mati {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.sosial a:hover,
+.sosial a:focus-visible {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.sosial .mati {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sosial svg {
+  width: 20px;
+  height: 20px;
+}
+
+.foot-bawah {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 0.85rem;
+}
+
+.foot-bawah .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.foot-bawah p {
+  margin: 0;
+}
+
+/* ---------- Banner dan kartu acara ---------- */
+.banner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--green-soft);
+}
+
+.banner-kosong {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--primary);
+  background: linear-gradient(135deg, var(--green-soft), var(--yellow-soft));
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.banner-kosong svg {
+  position: absolute;
+  width: 70%;
+  opacity: 0.28;
+  animation: putar 90s linear infinite;
+}
+
+.banner-kosong span {
+  position: relative;
+}
+
+.event {
+  grid-template-columns: 1fr;
+  padding: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .event {
+    grid-template-columns: minmax(0, 15rem) 1fr;
+  }
+}
+
+.event-banner {
+  position: relative;
+}
+
+.event-banner .tgl {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  min-width: 4.2rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.event .deskripsi {
+  margin: 0.1rem 0 0.5rem;
+}
+
+.badge-gratis {
+  background: var(--green-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.badge-bayar {
+  background: var(--yellow-soft);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+/* Popover kalender dengan banner */
+.kal-pop {
+  padding: 0;
+  overflow: hidden;
+}
+
+.pop-banner {
+  border-radius: 0;
+  aspect-ratio: 16 / 7;
+  font-size: 0.9rem;
+}
+
+.pop-isi {
+  padding: 0.8rem 1.1rem 1rem;
+}
+
+.pop-isi .pop-badge {
+  margin: 0 0 0.2rem;
+}
+
+.pop-desk {
+  color: var(--ink);
+}
+
+.kal-pop .tutup {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* ---------- Formulir pendaftaran ---------- */
+.daftar-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .daftar-layout {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
+
+.banner-besar {
+  margin: 0.5rem 0 1rem;
+  border-radius: var(--radius);
+}
+
+.daftar-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.daftar-form h2 {
+  margin-top: 0;
+}
+
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  resize: vertical;
+}
+
+input[type='email'],
+input[type='tel'] {
+  font: inherit;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.wajib {
+  color: var(--danger);
+}
+
+.galat {
+  color: var(--danger);
+  font-size: 0.88rem;
+  min-height: 0;
+}
+
+.galat:empty {
+  display: none;
+}
+
+.jebakan {
+  position: absolute;
+  left: -9999px;
+  height: 0;
+  overflow: hidden;
+}
+
+.bayar-kotak {
+  background: var(--yellow-soft);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.bayar-kotak h3 {
+  margin-top: 0;
+}
+
+.setuju {
+  align-items: flex-start;
+  font-weight: 500;
+}
+
+.setuju input {
+  margin-top: 0.2rem;
+}
+
+.sukses {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
+.sukses:focus {
+  outline: none;
+}

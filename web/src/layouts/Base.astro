@@ -4,14 +4,28 @@ import '@fontsource/amiri/400.css';
 import '@fontsource/amiri/700.css';
 import '../styles/global.css';
 import '../styles/gerak.css';
+import '../styles/situs.css';
 import { MODUL, URL_WARIS, URL_INDUK } from '../data/situs';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
   description?: string;
   aktif?: 'beranda' | 'materi' | 'latihan' | 'jadwal' | 'kalkulator';
+  /** Jangan diindeks mesin pencari (halaman pendaftaran dan sejenisnya). */
+  noindex?: boolean;
 }
-const { title, description = 'Belajar ilmu waris (faraidh) dari dasar bersama Basmalla Center.', aktif } = Astro.props;
+const { title, description = 'Belajar ilmu waris (faraidh) dari dasar bersama Basmalla Center.', aktif, noindex = false } = Astro.props;
+const situs = MODUL === 'induk' ? URL_INDUK : URL_WARIS;
+const kanonik = new URL(Astro.url.pathname, situs).href;
+const og = `${situs}/og.png`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${URL_INDUK}/#org`, name: 'Basmalla Center', url: URL_INDUK, logo: `${URL_INDUK}/favicon.svg` },
+    { '@type': 'WebSite', '@id': `${situs}/#web`, url: situs, name: MODUL === 'induk' ? 'Basmalla Center' : 'Ilmu Waris | Basmalla Center', inLanguage: 'id', publisher: { '@id': `${URL_INDUK}/#org` } },
+  ],
+};
 const navWaris = [
   { id: 'beranda', href: '/', label: 'Beranda' },
   { id: 'materi', href: '/materi/', label: 'Materi' },
@@ -25,7 +39,7 @@ const nav = MODUL === 'induk'
       { id: 'waris', href: URL_WARIS, label: 'Ilmu Waris' },
     ]
   : navWaris;
-const judul = title === 'Basmalla Center' ? title : `${title} | Basmalla Center`;
+const judul = title.includes('Basmalla Center') ? title : `${title} | Basmalla Center`;
 ---
 
 <!doctype html>
@@ -38,9 +52,27 @@ const judul = title === 'Basmalla Center' ? title : `${title} | Basmalla Center`
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={kanonik} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#2f6b4f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Basmalla Center" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={judul} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
     <title>{judul}</title>
     <script is:inline src="/theme-init.js"></script>
   </head>
@@ -76,25 +108,7 @@ const judul = title === 'Basmalla Center' ? title : `${title} | Basmalla Center`
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="container cols">
-        <div>
-          <h2>Basmalla Center</h2>
-          <p>Belajar fiqih dengan rujukan jelas. Modul pertama: ilmu waris (faraidh).</p>
-        </div>
-        <div>
-          <h2>Catatan penting</h2>
-          <p>
-            Isi situs ini alat bantu belajar, bukan fatwa. Untuk pembagian warisan yang nyata, tanyakan kepada ustadz yang paham faraidh atau
-            Pengadilan Agama.
-          </p>
-        </div>
-        <div>
-          <h2>Rujukan</h2>
-          <p>Ayat: teks Utsmani dan terjemah Indonesia dari AlQuran Cloud. Rujukan per bab ada di bagian bawah tiap materi.</p>
-        </div>
-      </div>
-    </footer>
+    <Footer />
     <script>
       import '../scripts/tema';
     </script>

@@ -2,16 +2,20 @@
 interface Ac {
   id: string;
   judul: string;
-  jenis: 'kajian' | 'seminar';
+  jenis: 'kajian' | 'seminar' | 'kelas';
+  jenisLabel: string;
+  biaya: string;
+  gratis: boolean;
+  deskripsi: string;
+  foto: string;
   tanggal: string;
   mulai: string;
   selesai: string;
   tempat: string;
   mode: 'luring' | 'daring';
   pemateri: string;
-  daftar: string | null;
-  contoh: boolean;
-  kal: { google: string; apple: string; outlook: string; ics: string };
+  daftar: string;
+  kal: { google: string; apple: string; outlook: string };
 }
 
 interface Libur {
@@ -84,33 +88,42 @@ if (kal && grid) {
     x.type = 'button';
     x.setAttribute('aria-label', 'Tutup');
     x.addEventListener('click', tutup);
-    const badge = el('p');
-    badge.append(el('span', 'badge badge-green', a.jenis === 'kajian' ? 'Kajian' : 'Seminar'), document.createTextNode(' '), el('span', 'badge badge-green', a.mode === 'daring' ? 'Daring' : 'Tatap muka'));
-    if (a.contoh) badge.append(document.createTextNode(' '), el('span', 'badge', 'Contoh'));
+
+    // Banner: foto bila ada, bila tidak banner bawaan bermotif (templat).
+    let banner: HTMLElement;
+    if (a.foto) {
+      const img = el('img', 'banner pop-banner');
+      img.src = a.foto;
+      img.alt = a.judul;
+      img.width = 1200;
+      img.height = 675;
+      img.loading = 'lazy';
+      banner = img;
+    } else {
+      banner = el('div', 'banner banner-kosong pop-banner', a.jenisLabel);
+    }
+
+    const badge = el('p', 'pop-badge');
+    badge.append(
+      el('span', 'badge badge-green', a.jenisLabel),
+      document.createTextNode(' '),
+      el('span', 'badge badge-green', a.mode === 'daring' ? 'Daring' : 'Tatap muka'),
+      document.createTextNode(' '),
+      el('span', a.gratis ? 'badge badge-gratis' : 'badge badge-bayar', a.biaya),
+    );
     const [y, m, d] = a.tanggal.split('-').map(Number) as [number, number, number];
     const dow = HARI[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
-    pop.append(x, badge, el('h3', undefined, a.judul));
-    pop.append(el('p', undefined, `${dow}, ${d} ${BULAN[m - 1]} ${y}`));
-    pop.append(el('p', undefined, `${a.mulai.replace(':', '.')} sampai ${a.selesai.replace(':', '.')} WIB`));
-    pop.append(el('p', undefined, a.tempat));
-    pop.append(el('p', undefined, `Pemateri: ${a.pemateri}`));
+    const isi = el('div', 'pop-isi');
+    isi.append(badge, el('h3', undefined, a.judul));
+    if (a.deskripsi) isi.append(el('p', 'pop-desk', a.deskripsi));
+    isi.append(el('p', undefined, `${dow}, ${d} ${BULAN[m - 1]} ${y}, ${a.mulai.replace(':', '.')} sampai ${a.selesai.replace(':', '.')} WIB`));
+    isi.append(el('p', undefined, a.tempat));
+    isi.append(el('p', undefined, `Pemateri: ${a.pemateri}`));
+
     const aksi = el('div', 'actions');
-    if (a.daftar) {
-      const ikut = el('a', 'btn btn-primary btn-sm', 'Ikut kajian');
-      ikut.href = a.daftar;
-      ikut.rel = 'noopener noreferrer';
-      aksi.append(ikut);
-    } else {
-      const ikut = el('a', 'btn btn-primary btn-sm', 'Ikut kajian');
-      ikut.href = `${dasar}#a-${a.id}`;
-      if (!dasar) {
-        ikut.addEventListener('click', () => {
-          tutup();
-          sorot(a.id);
-        });
-      }
-      aksi.append(ikut);
-    }
+    const daftar = el('a', 'btn btn-primary btn-sm', 'Daftar');
+    daftar.href = a.daftar;
+    aksi.append(daftar);
     const detail = el('a', 'btn btn-ghost btn-sm', 'Detail');
     detail.href = `${dasar}#a-${a.id}`;
     if (!dasar) {
@@ -120,27 +133,26 @@ if (kal && grid) {
       });
     }
     aksi.append(detail);
-    pop.append(aksi);
+
     const menu = el('details', 'tambah-kal');
     menu.append(el('summary', 'btn btn-ghost btn-sm', 'Tambah ke kalender'));
-    const isi = el('div', 'tambah-menu');
-    const tambah = (teks: string, href: string, baru: boolean, unduh = false) => {
+    const daftarMenu = el('div', 'tambah-menu');
+    const tambah = (teks: string, href: string, baru: boolean) => {
       const l = el('a', undefined, teks);
       l.href = href;
       if (baru) {
         l.target = '_blank';
         l.rel = 'noopener noreferrer';
       }
-      if (unduh) l.setAttribute('download', '');
-      isi.append(l);
+      daftarMenu.append(l);
     };
     tambah('Google Calendar', a.kal.google, true);
     tambah('Apple Calendar (iPhone, Mac)', a.kal.apple, false);
     tambah('Outlook', a.kal.outlook, true);
-    tambah('Unduh berkas .ics', a.kal.ics, false, true);
-    menu.append(isi);
-    pop.append(menu);
-    if (!a.daftar) pop.append(el('p', 'small', 'Tautan pendaftaran belum dibuka. Tombol membawa ke keterangan lengkap di bawah.'));
+    menu.append(daftarMenu);
+
+    isi.append(aksi, menu);
+    pop.append(x, banner, isi);
   }
 
   function sorot(id: string): void {

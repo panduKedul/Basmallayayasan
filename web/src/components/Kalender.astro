@@ -1,5 +1,5 @@
 ---
-import { acara, tautanAman, tautanKalender, langgananSemua } from '../lib/jadwal';
+import { acara, tautanKalender, langgananSemua, labelJenis, labelBiaya, tautanDaftar } from '../lib/jadwal';
 import libur from '../data/libur.json';
 import { URL_INDUK } from '../data/situs';
 
@@ -15,7 +15,9 @@ const dataKalender = acara.map((a) => {
   const k = tautanKalender(a);
   return {
     id: a.id, judul: a.judul, jenis: a.jenis, tanggal: a.tanggal, mulai: a.mulai, selesai: a.selesai,
-    tempat: a.tempat, mode: a.mode, pemateri: a.pemateri, daftar: tautanAman(a.daftar), contoh: a.contoh === true,
+    tempat: a.tempat, mode: a.mode, pemateri: a.pemateri, deskripsi: a.deskripsi ?? '', foto: a.foto,
+    jenisLabel: labelJenis[a.jenis], biaya: labelBiaya(a), gratis: a.biaya <= 0,
+    daftar: (ringkas ? URL_INDUK : '') + tautanDaftar(a.id),
     kal: { google: k.google, apple: k.apple, outlook: k.outlook, ics: k.icsAbsolut },
   };
 });
@@ -45,7 +47,6 @@ const dasar = ringkas ? `${URL_INDUK}/jadwal/` : '';
           <strong>Langganan semua jadwal kajian:</strong>
           <a class="btn btn-ghost btn-sm" href={langgananSemua.google} target="_blank" rel="noopener noreferrer">Google Calendar</a>
           <a class="btn btn-ghost btn-sm" href={langgananSemua.apple}>Apple Calendar</a>
-          <a class="btn btn-ghost btn-sm" href={langgananSemua.ics} download>Unduh .ics</a>
         </div>
       </>
     )

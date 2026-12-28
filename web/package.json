@@ -10,7 +10,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "vitest run"
+    "test": "vitest run",
+    "foto": "node scripts/ke-webp.mjs",
+    "og": "node scripts/buat-og.mjs",
+    "seo": "node scripts/uji-seo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",

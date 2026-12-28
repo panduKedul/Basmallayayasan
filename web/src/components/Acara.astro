@@ -1,33 +1,37 @@
 ---
-import { pecahTanggal, tautanAman, type Acara } from '../lib/jadwal';
+import { pecahTanggal, labelJenis, labelBiaya, tautanDaftar, type Acara } from '../lib/jadwal';
 import TambahKalender from './TambahKalender.astro';
+import Banner from './Banner.astro';
 interface Props {
   a: Acara;
 }
 const { a } = Astro.props;
 const t = pecahTanggal(a.tanggal);
-const daftar = tautanAman(a.daftar);
 ---
 
 <article class="event" id={`a-${a.id}`} data-tanggal={a.tanggal} data-jenis={a.jenis} data-mode={a.mode}>
-  <div class="tgl" aria-hidden="true">
-    <span class="hari">{t.d}</span>
-    <span class="bulan">{t.bulanPendek} {t.y}</span>
+  <div class="event-banner">
+    <Banner a={a} />
+    <div class="tgl" aria-hidden="true">
+      <span class="hari">{t.d}</span>
+      <span class="bulan">{t.bulanPendek} {t.y}</span>
+    </div>
   </div>
   <div>
     <p class="meta">
-      <span class="badge badge-green">{a.jenis === 'kajian' ? 'Kajian' : 'Seminar'}</span>
+      <span class="badge badge-green">{labelJenis[a.jenis]}</span>
       <span class="badge badge-green">{a.mode === 'daring' ? 'Daring' : 'Tatap muka'}</span>
-      {a.contoh && <span class="badge">Contoh, ganti dengan jadwal resmi</span>}
+      <span class={a.biaya > 0 ? 'badge badge-bayar' : 'badge badge-gratis'}>{labelBiaya(a)}</span>
     </p>
     <h3>{a.judul}</h3>
+    {a.deskripsi && <p class="deskripsi">{a.deskripsi}</p>}
     <p class="info">
       {t.hari}, {t.d} {t.bulanPanjang} {t.y}, {a.mulai.replace(':', '.')} sampai {a.selesai.replace(':', '.')} WIB<br />
       {a.tempat}<br />
       Pemateri: {a.pemateri}
     </p>
     <div class="actions actions-flat">
-      {daftar && <a class="btn btn-primary btn-sm" href={daftar} rel="noopener noreferrer">Daftar</a>}
+      <a class="btn btn-primary btn-sm" href={tautanDaftar(a.id)}>Daftar</a>
       <TambahKalender a={a} />
     </div>
   </div>

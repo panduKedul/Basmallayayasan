@@ -1,0 +1,155 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Banner from '../../../components/Banner.astro';
+import TambahKalender from '../../../components/TambahKalender.astro';
+import { acara, pecahTanggal, labelJenis, labelBiaya } from '../../../lib/jadwal';
+
+export function getStaticPaths() {
+  return acara.map((a) => ({ params: { id: a.id }, props: { a } }));
+}
+
+const { a } = Astro.props;
+const t = pecahTanggal(a.tanggal);
+const berbayar = a.biaya > 0;
+// Satu formulir Netlify per acara: setiap acara punya "wadah" data sendiri di dasbor Netlify (Forms), bisa diunduh sebagai CSV.
+const namaForm = `daftar-${a.id}`;
+const status = ['Pelajar', 'Mahasiswa', 'Karyawan', 'Wiraswasta', 'Ibu rumah tangga', 'Lainnya'];
+const sumber = ['Instagram', 'WhatsApp', 'Teman atau keluarga', 'Website', 'Lainnya'];
+---
+
+<Base title={`Daftar: ${a.judul}`} description={`Formulir pendaftaran ${labelJenis[a.jenis].toLowerCase()} ${a.judul}.`} aktif="jadwal" noindex>
+  <section>
+    <div class="container daftar-layout">
+      <div class="daftar-info">
+        <p class="meta"><a href="/jadwal/">Jadwal</a> <span aria-hidden="true">/</span> <span>Pendaftaran</span></p>
+        <Banner a={a} kelas="banner-besar" />
+        <p class="meta">
+          <span class="badge badge-green">{labelJenis[a.jenis]}</span>
+          <span class="badge badge-green">{a.mode === 'daring' ? 'Daring' : 'Tatap muka'}</span>
+          <span class={berbayar ? 'badge badge-bayar' : 'badge badge-gratis'}>{labelBiaya(a)}</span>
+          {a.kuota > 0 && <span class="badge">Kuota {a.kuota} peserta</span>}
+        </p>
+        <h1>{a.judul}</h1>
+        {a.deskripsi && <p>{a.deskripsi}</p>}
+        <p class="info">
+          {t.hari}, {t.d} {t.bulanPanjang} {t.y}<br />
+          {a.mulai.replace(':', '.')} sampai {a.selesai.replace(':', '.')} WIB<br />
+          {a.tempat}<br />
+          Pemateri: {a.pemateri}
+        </p>
+        <TambahKalender a={a} />
+      </div>
+
+      <div class="daftar-form">
+        <h2>Formulir pendaftaran</h2>
+        <p class="small">
+          Kolom bertanda <span class="wajib">*</span> wajib diisi. Data hanya dipakai panitia acara ini. Baca <a href="/privasi/">kebijakan privasi</a>.
+        </p>
+
+        <form
+          id="form-daftar"
+          name={namaForm}
+          method="POST"
+          action="/jadwal/terima/"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          enctype="multipart/form-data"
+          data-berbayar={berbayar ? '1' : ''}
+          novalidate
+        >
+          <input type="hidden" name="form-name" value={namaForm} />
+          <input type="hidden" name="acara_id" value={a.id} />
+          <input type="hidden" name="acara_judul" value={a.judul} />
+          <input type="hidden" name="acara_tanggal" value={a.tanggal} />
+          <input type="hidden" name="biaya" value={String(a.biaya)} />
+          <p class="jebakan" aria-hidden="true">
+            <label>Jangan diisi: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
+
+          <div class="field">
+            <label for="f-nama">Nama lengkap <span class="wajib">*</span></label>
+            <input id="f-nama" name="nama" type="text" autocomplete="name" maxlength="100" required />
+            <span class="galat" data-galat="nama"></span>
+          </div>
+          <div class="field">
+            <label for="f-email">Email <span class="wajib">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required />
+            <span class="galat" data-galat="email"></span>
+          </div>
+          <div class="field">
+            <label for="f-wa">Nomor WhatsApp <span class="wajib">*</span></label>
+            <input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx" maxlength="20" required />
+            <span class="galat" data-galat="whatsapp"></span>
+          </div>
+          <div class="field">
+            <label for="f-kota">Kota domisili <span class="wajib">*</span></label>
+            <input id="f-kota" name="kota" type="text" autocomplete="address-level2" maxlength="80" required />
+            <span class="galat" data-galat="kota"></span>
+          </div>
+          <div class="field">
+            <label for="f-status">Status <span class="wajib">*</span></label>
+            <select id="f-status" name="status" required>
+              <option value="">Pilih salah satu</option>
+              {status.map((s) => <option value={s}>{s}</option>)}
+            </select>
+            <span class="galat" data-galat="status"></span>
+          </div>
+          <div class="field">
+            <label for="f-sumber">Dari mana Anda tahu acara ini?</label>
+            <select id="f-sumber" name="sumber">
+              <option value="">Pilih salah satu</option>
+              {sumber.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-tanya">Pertanyaan untuk pemateri (boleh dikosongkan)</label>
+            <textarea id="f-tanya" name="pertanyaan" rows="3" maxlength="500"></textarea>
+          </div>
+
+          {
+            berbayar && (
+              <div class="bayar-kotak">
+                <h3>Pembayaran: {labelBiaya(a)}</h3>
+                <p class="small">
+                  Instruksi pembayaran dikirim panitia lewat WhatsApp atau email setelah Anda mendaftar. Bukti pembayaran boleh diunggah sekarang
+                  atau dikirim belakangan.
+                </p>
+                <div class="field">
+                  <label for="f-bukti">Bukti pembayaran (opsional, gambar atau PDF, maksimal 5 MB)</label>
+                  <input id="f-bukti" name="bukti" type="file" accept="image/*,application/pdf" />
+                  <span class="galat" data-galat="bukti"></span>
+                </div>
+              </div>
+            )
+          }
+
+          <label class="switch setuju">
+            <input type="checkbox" name="setuju" value="ya" required />
+            <span>Saya setuju data saya digunakan panitia untuk keperluan acara ini sesuai kebijakan privasi. <span class="wajib">*</span></span>
+          </label>
+          <span class="galat" data-galat="setuju"></span>
+
+          <div class="actions">
+            <button class="btn btn-primary btn-besar" type="submit" id="kirim">Kirim pendaftaran</button>
+          </div>
+          <p class="galat galat-umum" id="galat-umum" role="alert" hidden></p>
+        </form>
+
+        <div class="sukses" id="sukses" hidden tabindex="-1">
+          <h2>Pendaftaran diterima</h2>
+          <p>
+            Terima kasih, <strong id="sukses-nama"></strong>. Panitia akan menghubungi lewat email atau WhatsApp yang Anda isi.
+            {berbayar && ' Silakan selesaikan pembayaran sesuai instruksi yang akan dikirim.'}
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/jadwal/">Kembali ke jadwal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../../../scripts/daftar';
+  </script>
+</Base>

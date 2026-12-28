@@ -11,7 +11,7 @@ const hanyaInduk = {
   name: 'pisah-situs',
   hooks: {
     'astro:build:done': ({ dir }) => {
-      const buang = induk ? ['materi', 'kalkulator', 'latihan'] : ['jadwal'];
+      const buang = induk ? ['materi', 'kalkulator', 'latihan'] : ['jadwal', 'privasi'];
       for (const d of buang) rmSync(fileURLToPath(new URL(d, dir)), { recursive: true, force: true });
     },
   },

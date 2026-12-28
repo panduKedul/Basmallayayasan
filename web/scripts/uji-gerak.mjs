@@ -34,7 +34,7 @@ for (const [nama, ukuran] of [['desktop', { width: 1280, height: 900 }], ['hp', 
 
   if (mode === 'waris') {
     cek(`${nama}: 6 lencana melayang`, (await page.locator('.melayang').count()) === 6);
-    const brand = await page.locator('a.brand').getAttribute('href');
+    const brand = await page.locator('header a.brand').getAttribute('href');
     cek(`${nama}: logo menuju domain utama`, brand.startsWith('https://') && !brand.includes('basmallawaris'));
     cek(`${nama}: menu Jadwal disembunyikan di situs modul`, (await page.locator('nav.nav a', { hasText: 'Jadwal' }).count()) === 0);
     cek(`${nama}: kalender ringkas satu bulan di beranda`, (await page.locator('.kal-ringkas').count()) === 1 && (await page.locator('#kal-next').count()) === 0);
@@ -61,8 +61,10 @@ for (const [nama, ukuran] of [['desktop', { width: 1280, height: 900 }], ['hp', 
     else await pil.dispatchEvent('click');
     await page.waitForSelector('.kal-pop:not([hidden])');
     cek(`${nama}: popover muncul`, await page.locator('.kal-pop').isVisible());
-    cek(`${nama}: tombol Ikut kajian`, (await page.locator('.kal-pop a', { hasText: 'Ikut kajian' }).count()) === 1);
+    cek(`${nama}: tombol Daftar mengarah ke formulir acara`, ((await page.locator('.kal-pop a', { hasText: 'Daftar' }).getAttribute('href')) ?? '').endsWith('/jadwal/daftar/contoh-kajian-dasar/'));
+    cek(`${nama}: banner bawaan di popover`, (await page.locator('.kal-pop .pop-banner').count()) === 1);
     await page.locator('.kal-pop summary').dispatchEvent('click');
+    cek(`${nama}: menu kalender tanpa unduh .ics`, (await page.locator('.kal-pop .tambah-menu a', { hasText: '.ics' }).count()) === 0 && (await page.locator('.kal-pop .tambah-menu a').count()) === 3);
     const google = await page.locator('.kal-pop a', { hasText: 'Google Calendar' }).getAttribute('href');
     cek(`${nama}: tautan Google Calendar terisi (17 Jan 2027 09.00 WIB = 02.00 UTC)`, google.startsWith('https://calendar.google.com/calendar/render?action=TEMPLATE') && google.includes('dates=20270117T020000Z%2F20270117T040000Z'));
     const apple = await page.locator('.kal-pop a', { hasText: 'Apple Calendar' }).getAttribute('href');

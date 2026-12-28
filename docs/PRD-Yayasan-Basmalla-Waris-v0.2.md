@@ -233,3 +233,10 @@ Konsekuensi teknis yang perlu diputuskan sebelum membangun:
 - Hanya Basmalla Center yang memegang akun dan pembayaran; situs modul cukup membaca status masuk dari domain utama (perlu keputusan cookie lintas subdomain atau domain khusus, karena `netlify.app` tidak berbagi cookie).
 - Kewajiban data pribadi (UU PDP): kebijakan privasi, persetujuan, hak hapus data. Pengujian keamanan (Strix) wajib diulang karena permukaan serangan membesar.
 - Disarankan memakai domain sendiri (misalnya `basmallacenter.id` dengan `waris.basmallacenter.id`) sebelum akun dan pembayaran, agar login berlaku di semua modul.
+
+## 18. Revisi 2026-12-28 (jadwal, pendaftaran, footer, SEO)
+- **Pendaftaran acara tanpa Google Form**: tiap acara punya halaman `/jadwal/daftar/<id>/` berformulir (nama, email, WhatsApp, kota, status, sumber info, pertanyaan, bukti pembayaran untuk acara berbayar, persetujuan data). Data masuk ke **Netlify Forms**, satu formulir per acara (`daftar-<id>`), diekspor admin sebagai CSV. Panduan: `docs/ADMIN-PENDAFTARAN.md`. Tombol **Daftar** selalu ada, baik gratis maupun berbayar; jenis acara: kajian, seminar, kelas; kolom `biaya` dan `kuota` di `jadwal.json`.
+- **Banner acara**: kartu, popover kalender, dan halaman pendaftaran memuat banner 16:9; templat bawaan bermotif dipakai sampai foto tersedia. Skrip `npm run foto` mengubah foto di `web/foto-asli/` menjadi WebP.
+- **Footer**: kontak person (nama, WhatsApp, email, alamat, jam layanan), ikon media sosial, navigasi, kebijakan privasi (draf), catatan. Isi di `web/src/data/kontak.ts`.
+- **SEO**: canonical, Open Graph, Twitter Card, JSON-LD (Organization, WebSite), `sitemap.xml`, `robots.txt`, gambar pratinjau `og.png`; uji otomatis `npm run seo`. Halaman pendaftaran dan terima kasih ditandai noindex.
+- Menu "Tambah ke kalender" tidak lagi menyediakan unduhan `.ics` (Google, Apple, Outlook saja); label "Contoh, ganti dengan jadwal resmi" dihapus.

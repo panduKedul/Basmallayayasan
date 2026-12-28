@@ -1,0 +1,28 @@
+---
+// Banner acara. Foto: rasio 16:9 (disarankan 1200x675, format WebP, lihat foto-asli/README.md).
+// Bila foto belum ada, tampil banner bawaan bermotif sesuai jenis acara.
+import { labelJenis, type Acara } from '../lib/jadwal';
+interface Props {
+  a: Pick<Acara, 'foto' | 'judul' | 'jenis'>;
+  kelas?: string;
+}
+const { a, kelas = '' } = Astro.props;
+---
+
+{
+  a.foto ? (
+    <img class={`banner ${kelas}`} src={a.foto} alt={a.judul} width="1200" height="675" loading="lazy" decoding="async" />
+  ) : (
+    <div class={`banner banner-kosong ${kelas}`} role="img" aria-label={`Banner ${labelJenis[a.jenis]}: ${a.judul}`}>
+      <svg viewBox="-100 -100 200 200" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="-62" y="-62" width="124" height="124" />
+          <rect x="-62" y="-62" width="124" height="124" transform="rotate(45)" />
+          <circle r="62" />
+          <circle r="30" />
+        </g>
+      </svg>
+      <span>{labelJenis[a.jenis]}</span>
+    </div>
+  )
+}

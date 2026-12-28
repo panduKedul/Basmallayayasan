@@ -4,14 +4,20 @@ import { URL_INDUK } from '../data/situs';
 export interface Acara {
   id: string;
   judul: string;
-  jenis: 'kajian' | 'seminar';
+  jenis: 'kajian' | 'seminar' | 'kelas';
   tanggal: string; // YYYY-MM-DD
   mulai: string; // HH:MM, waktu Indonesia Barat (WIB)
   selesai: string;
   tempat: string;
   mode: 'luring' | 'daring';
   pemateri: string;
-  daftar: string; // tautan pendaftaran https, boleh kosong
+  deskripsi?: string;
+  /** Biaya per peserta dalam rupiah; 0 = gratis. */
+  biaya: number;
+  /** Batas peserta; 0 = tanpa batas. */
+  kuota: number;
+  /** Jalur banner, mis. /foto/kajian-waris.webp (hasil `npm run foto`); kosong = banner bawaan. */
+  foto: string;
   contoh?: boolean;
 }
 
@@ -20,6 +26,15 @@ export const acara: Acara[] = (data as Acara[]).slice().sort((a, b) => (a.tangga
 const bulanPendek = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 const bulanPanjang = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const hari = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+export const labelJenis: Record<Acara['jenis'], string> = { kajian: 'Kajian', seminar: 'Seminar', kelas: 'Kelas' };
+
+export function labelBiaya(a: Pick<Acara, 'biaya'>): string {
+  return a.biaya > 0 ? `Rp${a.biaya.toLocaleString('id-ID')}` : 'Gratis';
+}
+
+/** Alamat halaman pendaftaran acara (berformulir, tanpa layanan pihak ketiga). */
+export const tautanDaftar = (id: string) => `/jadwal/daftar/${id}/`;
 
 export function pecahTanggal(iso: string) {
   const [y, m, d] = iso.split('-').map(Number) as [number, number, number];

@@ -19,7 +19,13 @@ const tingkat = [
 const terdekat = acara;
 ---
 
-<Base title="Basmalla Center" aktif="beranda">
+<Base
+  title={MODUL === 'induk' ? 'Basmalla Center: belajar fiqih dan kajian' : 'Belajar Ilmu Waris (Faraidh) dari Nol'}
+  description={MODUL === 'induk'
+    ? 'Basmalla Center: belajar fiqih dengan rujukan jelas, jadwal kajian bersama ustadz, dan modul Ilmu Waris yang mudah dipahami pemula.'
+    : "Belajar ilmu waris (faraidh) dari nol: materi bertingkat, pemandu hitung waris, latihan soal, dan rujukan jelas Syafi'i dan KHI."}
+  aktif="beranda"
+>
   {MODUL === 'induk' ? <BerandaInduk /> : <>
   <section class="hero hero-baru" id="hero">
     <div class="container hero-grid">
