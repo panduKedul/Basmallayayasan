@@ -1,0 +1,28 @@
+[
+  {
+    "id": "contoh-kajian-dasar",
+    "judul": "Kajian Dasar Waris: Mengenal Ahli Waris dan Bagiannya",
+    "jenis": "kajian",
+    "tanggal": "2027-01-17",
+    "mulai": "09:00",
+    "selesai": "11:00",
+    "tempat": "Lokasi diisi tim (contoh)",
+    "mode": "luring",
+    "pemateri": "Nama pemateri diisi tim",
+    "daftar": "",
+    "contoh": true
+  },
+  {
+    "id": "contoh-seminar-keluarga",
+    "judul": "Seminar Waris Keluarga: Dari Hutang sampai Pembagian",
+    "jenis": "seminar",
+    "tanggal": "2027-01-31",
+    "mulai": "13:00",
+    "selesai": "15:30",
+    "tempat": "Daring, tautan diisi tim (contoh)",
+    "mode": "daring",
+    "pemateri": "Nama pemateri diisi tim",
+    "daftar": "",
+    "contoh": true
+  }
+]

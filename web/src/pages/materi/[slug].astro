@@ -1,0 +1,88 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Ayat from '../../components/Ayat.astro';
+
+export async function getStaticPaths() {
+  const semua = (await getCollection('materi')).sort((a, b) => a.data.urutan - b.data.urutan);
+  return semua.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, sebelum: semua[i - 1], sesudah: semua[i + 1], semua },
+  }));
+}
+
+const { entry, sebelum, sesudah, semua } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const namaTingkat = ['', 'Dasar', 'Ahli waris', 'Hitungan', 'Lanjut'];
+---
+
+<Base title={d.judul} description={d.ringkas} aktif="materi">
+  <section>
+    <div class="container layout-materi">
+      <aside class="toc" aria-label="Daftar bab">
+        <h2>Daftar bab</h2>
+        {
+          [1, 2, 3, 4].map((n) => (
+            <>
+              <p class="tingkat">Tingkat {n}: {namaTingkat[n]}</p>
+              <ol>
+                {semua
+                  .filter((m) => m.data.tingkat === n)
+                  .map((m) => (
+                    <li>
+                      <a href={`/materi/${m.id}/`} aria-current={m.id === entry.id ? 'page' : undefined}>{m.data.judul}</a>
+                    </li>
+                  ))}
+              </ol>
+            </>
+          ))
+        }
+      </aside>
+
+      <article>
+        <p class="meta">
+          <a href="/materi/">Materi</a>
+          <span aria-hidden="true">/</span>
+          <span>Tingkat {d.tingkat}: {namaTingkat[d.tingkat]}</span>
+        </p>
+        <h1>{d.judul}</h1>
+        <p class="meta">
+          <span>{d.menit} menit baca</span>
+          <span class={d.status === 'draf' ? 'badge' : 'badge badge-green'}>
+            {d.status === 'draf' ? 'Draf, belum ditinjau ustadz' : 'Sudah ditinjau'}
+          </span>
+        </p>
+
+        {d.ayat.length > 0 && (
+          <div>
+            <h2>Dalil dari Al-Qur'an</h2>
+            {d.ayat.map((r) => <Ayat rujukan={r} />)}
+          </div>
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          d.sumber.length > 0 && (
+            <div class="sumber">
+              <h2>Rujukan</h2>
+              <ul>
+                {d.sumber.map((s) => (
+                  <li>{s.url ? <a href={s.url} rel="noopener noreferrer">{s.judul}</a> : s.judul}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        <div class="pager">
+          {sebelum ? <a class="btn btn-ghost btn-sm" href={`/materi/${sebelum.id}/`}>Sebelumnya: {sebelum.data.judul}</a> : <span />}
+          {sesudah ? <a class="btn btn-primary btn-sm" href={`/materi/${sesudah.id}/`}>Berikutnya: {sesudah.data.judul}</a> : <a class="btn btn-primary btn-sm" href="/kalkulator/">Coba kalkulator</a>}
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>

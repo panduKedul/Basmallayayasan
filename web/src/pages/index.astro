@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import AcaraKartu from '../components/Acara.astro';
+import { acara } from '../lib/jadwal';
+import { qna } from '../data/qna';
+
+const materi = await getCollection('materi');
+const tingkat = [
+  { n: 1, judul: 'Dasar', deskripsi: 'Pengertian, dalil, rukun, penghalang, dan hak atas harta sebelum dibagi.' },
+  { n: 2, judul: 'Ahli waris', deskripsi: 'Siapa saja ahli waris, bagian pasti, ashabah, dan penghalang bagian.' },
+  { n: 3, judul: 'Hitungan', deskripsi: "Asal masalah, langkah hitung baku, 'aul dan radd." },
+  { n: 4, judul: 'Lanjut', deskripsi: 'Gharrawain, musyarrakah, akdariyah, kakek bersama saudara, dan waris di Indonesia.' },
+].map((t) => ({ ...t, jumlah: materi.filter((m) => m.data.tingkat === t.n).length }));
+const terdekat = acara;
+---
+
+<Base title="Yayasan Basmalla" aktif="beranda">
+  <section class="hero">
+    <div class="container">
+      <p class="basmalah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <h1>Belajar ilmu waris (faraidh) dari dasar</h1>
+      <p class="lead">
+        Materi bertingkat dengan rujukan jelas, kalkulator yang menunjukkan langkah hitungnya, dan jadwal kajian untuk bertanya langsung kepada
+        ahlinya.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/materi/">Mulai belajar</a>
+        <a class="btn btn-ghost" href="/kalkulator/">Hitung waris</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>Jalur belajar</h2>
+        <p>Empat tingkat, dari yang paling mendasar.</p>
+      </div>
+      <div class="grid">
+        {
+          tingkat.map((t) => (
+            <a class="card" href={`/materi/#tingkat-${t.n}`}>
+              <span class="level-no" aria-hidden="true">{t.n}</span>
+              <h3>{t.judul}</h3>
+              <p>{t.deskripsi}</p>
+              <span class="badge badge-green">{t.jumlah} bab</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="section-head">
+        <h2>Tanya jawab kejadian umum</h2>
+        <p>Jawaban singkat, lengkap dengan bab rujukannya.</p>
+      </div>
+      <div class="qna-lebar">
+        {
+          qna.map((x) => (
+            <details class="qna">
+              <summary>{x.q}</summary>
+              <div class="jawab">
+                {x.a.map((p) => <p>{p}</p>)}
+                {x.bab && <p><a href={`/materi/${x.bab.slug}/`}>Baca bab: {x.bab.judul}</a></p>}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+      <p class="small">Jawaban di atas masih draf dan menunggu tinjauan ustadz. Untuk kasus nyata, tanyakan langsung kepada ahlinya.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>Kajian terdekat</h2>
+        <a class="btn btn-ghost btn-sm" href="/jadwal/">Lihat semua jadwal</a>
+      </div>
+      <div class="events" id="daftar-acara" data-batas="3">
+        {terdekat.map((a) => <AcaraKartu a={a} />)}
+      </div>
+      <p id="kosong" class="small" hidden>Belum ada jadwal mendatang.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="grid">
+        <div class="card">
+          <h3>Kalkulator waris</h3>
+          <p>Pilih aturan, isi ahli waris, dan lihat bagian beserta langkah hitungnya. Kasus di luar cakupan ditolak dengan penjelasan, bukan ditebak.</p>
+          <a class="btn btn-primary btn-sm" href="/kalkulator/">Buka kalkulator</a>
+        </div>
+        <div class="card">
+          <h3>Perbedaan mazhab dijelaskan</h3>
+          <p>Mazhab dasar di sini Syafi'i. Bila ada perbedaan dengan mazhab lain atau KHI, ditulis terang di tiap bab.</p>
+          <a class="btn btn-ghost btn-sm" href="/materi/">Lihat materi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/jadwal';
+  </script>
+</Base>

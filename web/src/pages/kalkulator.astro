@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import { LABEL, type HeirKey } from '../lib/waris/engine';
+
+const kelompok: { judul: string; kunci: HeirKey[] }[] = [
+  { judul: 'Pasangan', kunci: ['suami', 'istri'] },
+  { judul: 'Keturunan', kunci: ['anakL', 'anakP', 'cucuL', 'cucuP', 'cucuLdariP', 'cucuPdariP'] },
+  { judul: 'Orang tua, kakek, dan nenek', kunci: ['ayah', 'ibu', 'kakek', 'nenekIbu', 'nenekAyah'] },
+  { judul: 'Saudara', kunci: ['saudaraL', 'saudaraP', 'seayahL', 'seayahP', 'seibuL', 'seibuP'] },
+  { judul: 'Kerabat laki-laki yang lebih jauh', kunci: ['keponakanL', 'keponakanSeayahL', 'pamanKandung', 'pamanSeayah', 'sepupuKandung', 'sepupuSeayah'] },
+];
+const maks = (k: HeirKey) => (k === 'suami' ? 1 : k === 'istri' ? 4 : ['ayah', 'ibu', 'kakek', 'nenekIbu', 'nenekAyah'].includes(k) ? 1 : 50);
+---
+
+<Base title="Kalkulator waris" description="Hitung pembagian waris menurut mazhab Syafi'i lengkap dengan langkah hitungnya." aktif="kalkulator">
+  <section>
+    <div class="container">
+      <h1>Kalkulator waris</h1>
+      <p class="note">
+        <strong>Alat bantu belajar, bukan fatwa.</strong> Untuk pembagian yang nyata, tanyakan kepada ustadz yang paham faraidh atau Pengadilan Agama. Kasus
+        di luar cakupan akan ditolak dengan penjelasan, tidak ditebak.
+      </p>
+
+      <div class="calc">
+        <form id="form" novalidate>
+          <fieldset>
+            <legend>Contoh cepat</legend>
+            <div class="chips">
+              <button class="chip" type="button" data-contoh="anak">Istri + anak</button>
+              <button class="chip" type="button" data-contoh="gharrawain">Gharrawain</button>
+              <button class="chip" type="button" data-contoh="aul">'Aul</button>
+              <button class="chip" type="button" data-contoh="akdariyah">Akdariyah</button>
+              <button class="chip" type="button" data-contoh="musyarrakah">Musyarrakah</button>
+              <button class="chip" type="button" data-contoh="kakek">Kakek + saudara</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Aturan</legend>
+            <div class="field">
+              <label for="aturan">Perlakuan sisa harta</label>
+              <select id="aturan" name="aturan">
+                <option value="syafii-klasik">Syafi'i klasik: sisa ke Baitul Mal</option>
+                <option value="syafii-khi">Syafi'i dengan KHI (radd Pasal 193, ayah 1/3 Pasal 177)</option>
+              </select>
+              <span class="hint">Selain soal sisa, perhitungan mengikuti mazhab Syafi'i. Ahli waris pengganti Pasal 185 dihitung untuk cucu (bila memilih aturan KHI); wasiat wajibah (Pasal 209) lewat kolom tersendiri.</span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Harta (rupiah)</legend>
+            <div class="field">
+              <label for="harta">Total harta</label>
+              <input id="harta" name="harta" type="number" inputmode="numeric" min="0" step="1" value="1200000000" />
+            </div>
+            <div class="field">
+              <label for="bersama">Hak pasangan atas harta bersama (%)</label>
+              <input id="bersama" name="bersama" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0" />
+              <span class="hint">Isi 50 bila harta diperoleh bersama selama menikah dan pasangan masih hidup (cek aturan setempat). Isi 0 bila seluruhnya milik almarhum.</span>
+            </div>
+            <div class="field">
+              <label for="biaya">Biaya perawatan jenazah</label>
+              <input id="biaya" name="biaya" type="number" inputmode="numeric" min="0" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="hutang">Hutang almarhum</label>
+              <input id="hutang" name="hutang" type="number" inputmode="numeric" min="0" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="wasiat">Wasiat (untuk bukan ahli waris)</label>
+              <input id="wasiat" name="wasiat" type="number" inputmode="numeric" min="0" step="1" value="0" />
+              <span class="hint">Dibatasi paling banyak 1/3 setelah biaya dan hutang.</span>
+            </div>
+            <div class="field">
+              <label for="wajibah">Wasiat wajibah anak/orang tua angkat (KHI Pasal 209)</label>
+              <input id="wajibah" name="wajibah" type="number" inputmode="numeric" min="0" step="1" value="0" />
+              <span class="hint">Hanya dihitung pada aturan KHI. Digabung dengan wasiat, total paling banyak 1/3.</span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Ahli waris yang masih hidup</legend>
+            <p class="small">Isi jumlah orang. Kosongkan atau 0 bila tidak ada.</p>
+            {
+              kelompok.map((g) => (
+                <>
+                  <p class="group-title">{g.judul}</p>
+                  <div class="heirs">
+                    {g.kunci.map((k) => (
+                      <div class="heir">
+                        <label for={`h-${k}`}>{LABEL[k]}</label>
+                        <input id={`h-${k}`} data-heir={k} type="number" inputmode="numeric" min="0" max={maks(k)} step="1" value="0" />
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ))
+            }
+          </fieldset>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Hitung</button>
+            <button class="btn btn-ghost" type="reset" id="reset">Kosongkan</button>
+          </div>
+        </form>
+
+        <div id="hasil" aria-live="polite">
+          <div class="result-card result-empty">Isi data di sebelah, lalu tekan <strong>Hitung</strong>. Hasil dan langkahnya muncul di sini.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/kalkulator';
+  </script>
+</Base>

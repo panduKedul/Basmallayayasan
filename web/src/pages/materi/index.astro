@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const semua = (await getCollection('materi')).sort((a, b) => a.data.urutan - b.data.urutan);
+const tingkat = [
+  { n: 1, judul: 'Tingkat 1: Dasar', ket: 'Mulai di sini bila belum pernah belajar waris.' },
+  { n: 2, judul: 'Tingkat 2: Ahli waris dan bagiannya', ket: 'Mengenal siapa yang mewarisi dan berapa bagiannya.' },
+  { n: 3, judul: 'Tingkat 3: Hitungan', ket: 'Cara menghitung langkah demi langkah.' },
+  { n: 4, judul: 'Tingkat 4: Lanjut', ket: 'Kasus khusus, perbedaan pendapat, dan waris di Indonesia.' },
+];
+---
+
+<Base title="Materi" description="Materi ilmu waris (faraidh) dari dasar sampai lanjut, lengkap dengan dalil dan rujukan." aktif="materi">
+  <section>
+    <div class="container">
+      <h1>Materi waris</h1>
+      <p class="lead small">Empat tingkat dengan satu urutan belajar. Setiap bab memuat dalil, contoh, dan rujukan.</p>
+      <p class="note"><strong>Status:</strong> seluruh bab masih draf dan menunggu tinjauan ustadz. Perbedaan pendapat ditandai di tiap bab.</p>
+      {
+        tingkat.map((t) => (
+          <div id={`tingkat-${t.n}`}>
+            <h2>{t.judul}</h2>
+            <p class="small">{t.ket}</p>
+            <div class="grid">
+              {semua
+                .filter((m) => m.data.tingkat === t.n)
+                .map((m) => (
+                  <a class="card" href={`/materi/${m.id}/`}>
+                    <h3>{m.data.judul}</h3>
+                    <p>{m.data.ringkas}</p>
+                    <span class="badge badge-green">{m.data.menit} menit baca</span>
+                  </a>
+                ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import AcaraKartu from '../../components/Acara.astro';
+import { acara } from '../../lib/jadwal';
+---
+
+<Base title="Jadwal" description="Jadwal kajian dan seminar ilmu waris Yayasan Basmalla." aktif="jadwal">
+  <section>
+    <div class="container">
+      <h1>Jadwal kajian dan seminar</h1>
+      <p class="small">Tanyakan kasus nyata Anda langsung kepada pemateri. Jadwal diperbarui oleh tim yayasan.</p>
+
+      <div class="chips" role="group" aria-label="Saring jadwal" id="saring">
+        <button class="chip" type="button" data-saring="semua" aria-pressed="true">Mendatang</button>
+        <button class="chip" type="button" data-saring="kajian" aria-pressed="false">Kajian</button>
+        <button class="chip" type="button" data-saring="seminar" aria-pressed="false">Seminar</button>
+        <button class="chip" type="button" data-saring="daring" aria-pressed="false">Daring</button>
+        <button class="chip" type="button" data-saring="lewat" aria-pressed="false">Sudah berlangsung</button>
+      </div>
+
+      <div class="events" id="daftar-acara">
+        {acara.map((a) => <AcaraKartu a={a} />)}
+      </div>
+      <p id="kosong" class="note" hidden>Tidak ada jadwal yang cocok dengan penyaring ini.</p>
+    </div>
+  </section>
+
+  <script>
+    import '../../scripts/jadwal';
+  </script>
+</Base>

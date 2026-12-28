@@ -1,0 +1,167 @@
+# PRD: Yayasan Basmalla, Modul Ilmu Waris (Faraidh)
+
+Versi 0.1 (draf kerja) | 2026-12-28 | Penyusun: Pandu + Claude
+Status: **draf untuk ditinjau tim lain.** Isi fiqih wajib ditinjau ustadz/ulama sebelum tayang.
+
+## 1. Maksud dan alasan
+
+Yayasan Basmalla ingin punya website pembelajaran fiqih Islam. Modul pertama adalah **ilmu waris (faraidh)**. Modul lain menyusul, jadi struktur harus mudah ditambah.
+
+Alasan memulai dari waris: masyarakat sering bingung soal pembagian warisan, sumber di internet sering saling bertentangan, dan kalkulator waris yang ada memberi hasil berbeda untuk kasus yang sama karena perlakuan sisa harta (radd) dan mazhab tidak dijelaskan.
+
+## 2. Pengguna (asumsi, belum dikonfirmasi)
+
+1. **Pembelajar awam**: ingin paham dasar dan menghitung kasus keluarga sendiri.
+2. **Pelajar/santri**: butuh materi bertingkat dan latihan.
+3. **Pengajar/pengurus yayasan**: butuh bahan ajar, jadwal kajian, dan rujukan.
+
+## 3. Tujuan, bukan-tujuan, anti-tujuan
+
+**Tujuan**
+- Materi waris bertingkat: dasar sampai lanjut, setiap klaim ada rujukan.
+- Kalkulator yang menampilkan **langkah hitung** dan **mazhab/aturan yang dipakai**.
+- Jadwal kajian dan seminar yang mudah diperbarui tim.
+- Tanya jawab kejadian umum di Beranda.
+- Mudah direvisi tim lain: isi ada di berkas teks, bukan tertanam di kode.
+
+**Bukan-tujuan (versi ini)**
+- Bukan pengganti fatwa, ustadz, atau Pengadilan Agama.
+- Belum ada akun pengguna, pembayaran, atau forum.
+- Belum menghitung seluruh kasus langka (lihat §7.4).
+
+**Anti-tujuan (gagal walau tampak jalan)**
+- Kalkulator memberi angka tanpa menyebut asumsi.
+- Ada hukum fiqih tanpa sumber, atau tercampur antar mazhab tanpa tanda.
+- Orang awam menganggap hasil kalkulator sebagai putusan final.
+
+## 4. Halaman dan fitur
+
+| Halaman | Isi |
+|---|---|
+| Beranda | Hero, jalur belajar 4 tingkat, 3 kajian terdekat, Tanya Jawab kejadian umum, catatan mazhab |
+| Materi | 4 tingkat, bab per bab, ayat Arab + terjemah, tabel, contoh kasus, kotak "Perbedaan pendapat", rujukan, kuis singkat |
+| Jadwal | Daftar kajian/seminar, filter jenis, tombol tambah ke kalender (berkas .ics) |
+| Kalkulator | Input harta dan ahli waris, pilih aturan, hasil + langkah hitung + peringatan |
+
+Navigasi: Beranda, Materi, Jadwal, Kalkulator. Tombol mode terang/gelap.
+
+## 5. Isi materi
+
+| Tingkat | Bab |
+|---|---|
+| 1 Dasar | Pengertian dan hukum belajar faraidh; dalil (QS An-Nisa 7, 8, 11, 12, 13, 14, 33, 176); rukun dan syarat; penghalang waris (budak, pembunuhan, beda agama); hak atas harta sebelum dibagi (biaya jenazah, hutang, wasiat 1/3) |
+| 2 Ahli waris | Daftar ahli waris laki-laki dan perempuan; tiga golongan (ashabul furudh, ashabah, dzawil arham); bagian pasti: 1/2, 1/4, 1/8, 2/3, 1/3, 1/6 |
+| 3 Hitungan | Asal masalah dan KPK; ashabah (bin-nafsi, bil-ghair, ma'al-ghair); hijab (penghalang karena ada ahli waris lain); 'aul; radd; langkah baku menghitung |
+| 4 Lanjut | Gharrawain; musyarrakah (himariyah); akdariyah; kakek bersama saudara; dzawil arham; waris dalam KHI (hibah, wasiat wajibah, harta bersama); kasus khusus (hamil, hilang, meninggal bersamaan) |
+
+Aturan konten:
+- Setiap bab memuat bagian **Rujukan** dan bila ada **Perbedaan pendapat**.
+- Ayat Arab dan terjemah diambil dari sumber digital terstandar, tidak diketik ulang.
+- Hadits: perawi dan kitab disebut. Status tinjau ditandai.
+- Mazhab dasar: **Syafi'i**, karena dipakai luas di Indonesia. Aturan **KHI** ditampilkan sebagai pembanding.
+
+## 6. Tanya Jawab Beranda (daftar awal, 12 pertanyaan)
+
+1. Suami meninggal, istri dan 2 anak: berapa bagian masing-masing?
+2. Orang tua meninggal, anak laki-laki dan perempuan: kenapa 2:1?
+3. Apakah harta bersama dibagi dua dulu sebelum jadi warisan?
+4. Hutang dan biaya pemakaman, mana didahulukan?
+5. Wasiat boleh berapa? Boleh untuk ahli waris?
+6. Anak angkat dapat warisan?
+7. Anak di luar nikah dapat warisan?
+8. Beda agama, apakah tetap mewarisi?
+9. Anak perempuan saja, apakah saudara laki-laki pewaris ikut dapat?
+10. Cucu dari anak yang sudah meninggal lebih dulu: apakah dapat?
+11. Warisan boleh dibagi rata secara damai (takharuj)?
+12. Kapan warisan dibagi, boleh ditunda?
+
+Jawaban singkat, memuat tautan ke bab dan rujukan. Tim dapat menambah.
+
+## 7. Kalkulator
+
+### 7.1 Masukan
+Harta bersih awal, hutang, biaya jenazah, wasiat, persen harta bersama (opsional), jumlah tiap ahli waris, pilihan aturan.
+
+### 7.2 Aturan yang bisa dipilih
+- **A. Syafi'i klasik**: sisa setelah furudh tanpa ashabah masuk Baitul Mal (tanpa radd).
+- **B. Syafi'i dengan radd (seperti KHI Pasal 193)**: ada radd ke ahli waris furudh **selain suami/istri**.
+- Kedua aturan: 'aul bila jumlah bagian lebih dari 1 (KHI Pasal 192).
+- **Koreksi 2026-12-28:** opsi B semula dinamai "KHI". Itu menyesatkan, karena KHI juga berbeda dari Syafi'i klasik pada Pasal 177 (bagian ayah) dan Pasal 185 (ahli waris pengganti), dan keduanya **belum** dihitung. Nama opsi B diganti, dan batasnya ditulis di halaman kalkulator dan bab "Waris di Indonesia dan KHI". Rencana versi berikutnya: opsi C "KHI penuh" setelah tim ulama/praktisi hukum menyetujui tafsir Pasal 177 dan 185.
+
+### 7.3 Keluaran
+Tabel ahli waris: bagian pecahan, penghalang bila ada, nominal. Langkah hitung bernomor. Daftar asumsi. Peringatan.
+
+### 7.4 Cakupan versi 0.1 dan batasnya
+Dihitung: pasangan, anak, cucu dari anak laki-laki, ayah, ibu, kakek, nenek (dari ibu dan dari ayah), saudara kandung/seayah/seibu, keponakan, paman, sepupu (ashabah jauh). Kasus khusus: gharrawain, akdariyah, 'aul, radd, kakek bersama saudara (metode Zaid bin Tsabit).
+**Tidak dihitung, ditandai "konsultasikan"**: dzawil arham, budak dan wala', janin, orang hilang, meninggal bersamaan, pasangan lebih dari satu kelompok kasus gabungan di luar daftar di atas, wasiat wajibah, takharuj.
+
+### 7.5 Jaminan mutu
+Hitungan memakai pecahan eksak (bukan desimal). Jumlah bagian selalu dicek = 1. Kasus uji diambil dari buku faraidh. Tim ulama mengesahkan kasus uji sebelum rilis.
+
+## 8. Desain
+
+- Warna dasar: putih, hijau soft, kuning soft. Mode gelap menyesuaikan.
+- Nada: tenang, jelas, terpercaya. Bukan gaya anak-anak.
+- Huruf Arab: Amiri (ukuran besar). Huruf isi: Plus Jakarta Sans atau Inter. Di-host sendiri, tanpa CDN.
+- Aksesibilitas: kontras teks 4.5:1, fokus keyboard terlihat, hormati `prefers-reduced-motion`, ikon SVG, layar 375/768/1024/1440.
+
+Token warna terang: latar `#FBFCF8`, permukaan `#FFFFFF`, hijau utama `#2F6B4F`, hijau lembut `#E6F2EA`, kuning lembut `#FBF3D5`, kuning aksen `#E9C766`, teks `#1F2A24`, teks redup `#56655C`, garis `#DCE6DF`.
+Token gelap: latar `#0F1714`, permukaan `#16211C`, hijau utama `#7CC7A0`, kuning aksen `#E8CC7A`, teks `#E8F0EB`, teks redup `#9DB0A5`, garis `#2A3A32`.
+
+## 9. Pendekatan teknis
+
+| Opsi | Kelebihan | Kekurangan |
+|---|---|---|
+| **A. Astro situs statis + Markdown + TypeScript** | Isi di Markdown/JSON mudah direvisi tim; tanpa server, serangan jauh lebih sedikit; cepat | Jadwal diubah lewat berkas, bukan panel admin |
+| B. Next.js + database + panel admin | Admin nyaman | Server, login, database: permukaan serangan besar untuk versi awal |
+| C. WordPress | Tim familiar | Kalkulator kustom dan keamanan plugin repot |
+
+**Dipilih A (pilihan Claude, belum disetujui Pandu secara eksplisit).** Panel admin bisa ditambah nanti bila tim butuh.
+
+Rincian: Astro, TypeScript, kalkulator sebagai modul murni yang diuji Vitest, huruf lewat paket `@fontsource`, tanpa skrip pihak ketiga, header keamanan (CSP ketat) lewat berkas konfigurasi hosting.
+
+## 10. Keamanan dan pengujian
+
+- Tanpa backend dan tanpa basis data pada v0.1: tidak ada input yang disimpan.
+- Semua masukan kalkulator dibatasi (angka, rentang, panjang).
+- Dependensi dikunci (`package-lock.json`) dan dicek `npm audit`.
+- Uji penetrasi dengan **Strix** (`usestrix/strix`) pada salinan lokal, hanya ke website milik sendiri.
+- Audit skill dan plugin di PC: dicatat di `docs/AUDIT-SKILL.md`.
+
+## 11. Ukuran sukses
+
+- Semua uji kalkulator lolos, tiap kasus punya rujukan buku.
+- Skor Lighthouse aksesibilitas >= 95.
+- Tim ulama meninjau semua bab tingkat 1-3 sebelum tayang.
+
+## 12. Risiko
+
+| Risiko | Penanganan |
+|---|---|
+| Kesalahan hukum fiqih | Tinjau ulama, tanda "perlu ditinjau" di tiap bab, rujukan wajib |
+| Pengguna menganggap hasil sebagai putusan | Peringatan di hasil, tautan konsultasi ke ustadz/Pengadilan Agama |
+| Perbedaan mazhab membingungkan | Aturan dipilih eksplisit, hasil menyebut aturan |
+| Kasus di luar cakupan salah dihitung | Kalkulator menolak dan menjelaskan, tidak menebak |
+
+## 13. Pertanyaan terbuka untuk tim
+
+1. Mazhab dasar resmi yayasan? (diasumsikan Syafi'i + pembanding KHI)
+2. Nama domain, logo, dan kontak yayasan.
+3. Siapa ustadz peninjau, dan alurnya.
+4. Jadwal awal kajian (tanggal, tempat, pemateri, tautan pendaftaran).
+5. Perlu panel admin untuk jadwal?
+6. Boleh dimasukkan pembahasan waris non-Muslim/hukum perdata sebagai perbandingan?
+
+## 14. Status pelaksanaan (2026-12-28)
+
+| Bagian | Status |
+|---|---|
+| Situs 4 halaman (Beranda, Materi, Jadwal, Kalkulator), terang/gelap, responsif | Selesai, diuji di 375 dan 1280 px |
+| 14 bab materi, 4 tingkat | Draf, **menunggu tinjauan ustadz** |
+| 12 Tanya Jawab | Draf, menunggu tinjauan ustadz |
+| Kalkulator | Selesai; 31 uji lolos; belum disahkan ulama |
+| Jadwal | Kerangka dengan **2 data contoh berlabel**; isi nyata dari tim |
+| Uji keamanan sendiri | Selesai (lihat `UJI-KEAMANAN.md`) |
+| Uji Strix | **Belum**: Docker belum menyala dan perlu kunci API LLM dari Pandu |
+| Audit skill/plugin | Selesai (lihat `AUDIT-SKILL.md`) |
+| Hosting dan domain | Belum |

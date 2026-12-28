@@ -1,0 +1,19 @@
+---
+import ayat from '../data/ayat.json';
+interface Props {
+  rujukan: string;
+}
+const { rujukan } = Astro.props;
+const a = (ayat as Record<string, { surah: string; nomorSurah: number; ayat: number; ar: string; id: string }>)[rujukan];
+const namaSurah: Record<number, string> = { 2: 'Al-Baqarah', 4: 'An-Nisa', 8: 'Al-Anfal', 33: 'Al-Ahzab' };
+---
+
+{
+  a && (
+    <figure class="ayat">
+      <p class="ar" lang="ar" dir="rtl">{a.ar}</p>
+      <p class="terjemah">{a.id}</p>
+      <figcaption class="ref">QS {namaSurah[a.nomorSurah] ?? a.surah} [{a.nomorSurah}]: {a.ayat}</figcaption>
+    </figure>
+  )
+}

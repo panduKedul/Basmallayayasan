@@ -1,0 +1,93 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/amiri/400.css';
+import '@fontsource/amiri/700.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  aktif?: 'beranda' | 'materi' | 'jadwal' | 'kalkulator';
+}
+const { title, description = 'Belajar ilmu waris (faraidh) dari dasar bersama Yayasan Basmalla.', aktif } = Astro.props;
+const nav = [
+  { id: 'beranda', href: '/', label: 'Beranda' },
+  { id: 'materi', href: '/materi/', label: 'Materi' },
+  { id: 'jadwal', href: '/jadwal/', label: 'Jadwal' },
+  { id: 'kalkulator', href: '/kalkulator/', label: 'Kalkulator' },
+];
+const judul = title === 'Yayasan Basmalla' ? title : `${title} | Yayasan Basmalla`;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{judul}</title>
+    <script is:inline src="/theme-init.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#isi">Lewati ke isi</a>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href="/" aria-label="Yayasan Basmalla, ke Beranda">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="currentColor" opacity="0.12" />
+            <path d="M20 8c-5 0-9 2-9 2v18s4-2 9-2 9 2 9 2V10s-4-2-9-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M20 8v18" stroke="currentColor" stroke-width="2" />
+            <circle cx="30" cy="9" r="3" fill="#e9c766" />
+          </svg>
+          <span>Yayasan Basmalla</span>
+        </a>
+        <nav class="nav" aria-label="Menu utama">
+          {nav.map((n) => <a href={n.href} aria-current={aktif === n.id ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <button class="icon-btn" id="tema" type="button" aria-label="Ganti mode terang atau gelap">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="isi">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container cols">
+        <div>
+          <h2>Yayasan Basmalla</h2>
+          <p>Belajar fiqih dengan rujukan jelas. Modul pertama: ilmu waris (faraidh).</p>
+        </div>
+        <div>
+          <h2>Catatan penting</h2>
+          <p>
+            Isi situs ini alat bantu belajar, bukan fatwa. Untuk pembagian warisan yang nyata, tanyakan kepada ustadz yang paham faraidh atau
+            Pengadilan Agama.
+          </p>
+        </div>
+        <div>
+          <h2>Rujukan</h2>
+          <p>Ayat: teks Utsmani dan terjemah Indonesia dari AlQuran Cloud. Rujukan per bab ada di bagian bawah tiap materi.</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/tema';
+    </script>
+  </body>
+</html>

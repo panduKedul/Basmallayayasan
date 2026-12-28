@@ -1,0 +1,33 @@
+---
+import { pecahTanggal, tautanAman, type Acara } from '../lib/jadwal';
+interface Props {
+  a: Acara;
+}
+const { a } = Astro.props;
+const t = pecahTanggal(a.tanggal);
+const daftar = tautanAman(a.daftar);
+---
+
+<article class="event" data-tanggal={a.tanggal} data-jenis={a.jenis} data-mode={a.mode}>
+  <div class="tgl" aria-hidden="true">
+    <span class="hari">{t.d}</span>
+    <span class="bulan">{t.bulanPendek} {t.y}</span>
+  </div>
+  <div>
+    <p class="meta">
+      <span class="badge badge-green">{a.jenis === 'kajian' ? 'Kajian' : 'Seminar'}</span>
+      <span class="badge badge-green">{a.mode === 'daring' ? 'Daring' : 'Tatap muka'}</span>
+      {a.contoh && <span class="badge">Contoh, ganti dengan jadwal resmi</span>}
+    </p>
+    <h3>{a.judul}</h3>
+    <p class="info">
+      {t.hari}, {t.d} {t.bulanPanjang} {t.y}, {a.mulai.replace(':', '.')} sampai {a.selesai.replace(':', '.')} WIB<br />
+      {a.tempat}<br />
+      Pemateri: {a.pemateri}
+    </p>
+    <div class="actions actions-flat">
+      {daftar && <a class="btn btn-primary btn-sm" href={daftar} rel="noopener noreferrer">Daftar</a>}
+      <a class="btn btn-ghost btn-sm" href={`/jadwal/${a.id}.ics`} download>Tambah ke kalender</a>
+    </div>
+  </div>
+</article>
