@@ -4,6 +4,7 @@ import '@fontsource/amiri/400.css';
 import '@fontsource/amiri/700.css';
 import '../styles/global.css';
 import '../styles/gerak.css';
+import { MODUL, URL_WARIS } from '../data/situs';
 
 interface Props {
   title: string;
@@ -11,13 +12,20 @@ interface Props {
   aktif?: 'beranda' | 'materi' | 'latihan' | 'jadwal' | 'kalkulator';
 }
 const { title, description = 'Belajar ilmu waris (faraidh) dari dasar bersama Yayasan Basmalla.', aktif } = Astro.props;
-const nav = [
+const navWaris = [
   { id: 'beranda', href: '/', label: 'Beranda' },
   { id: 'materi', href: '/materi/', label: 'Materi' },
   { id: 'latihan', href: '/latihan/', label: 'Latihan' },
   { id: 'jadwal', href: '/jadwal/', label: 'Jadwal' },
   { id: 'kalkulator', href: '/kalkulator/', label: 'Kalkulator' },
 ];
+const nav = MODUL === 'induk'
+  ? [
+      { id: 'beranda', href: '/', label: 'Beranda' },
+      { id: 'modul', href: '/#modul', label: 'Modul' },
+      { id: 'waris', href: URL_WARIS, label: 'Ilmu Waris' },
+    ]
+  : navWaris;
 const judul = title === 'Yayasan Basmalla' ? title : `${title} | Yayasan Basmalla`;
 ---
 

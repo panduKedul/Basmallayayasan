@@ -1,0 +1,91 @@
+---
+import vektor from '../data/vektor.json';
+import { URL_WARIS } from '../data/situs';
+
+const b = vektor.basmalah.bounds;
+const viewBasmalah = `${b[0] - 40} ${b[1] - 40} ${b[2] - b[0] + 80} ${b[3] - b[1] + 80}`;
+---
+
+<section class="hero hero-baru" id="hero">
+  <div class="container hero-grid">
+    <div class="hero-teks">
+      <p class="eyebrow">Belajar fiqih dengan rujukan jelas</p>
+      <svg class="tulis-basmalah" viewBox={viewBasmalah} role="img" aria-label="Bismillahirrahmanirrahim">
+        <path class="tulis" d={vektor.basmalah.d} pathLength="1" />
+      </svg>
+      <h1 class="judul-vektor">
+        <span class="sr-only">Yayasan Basmalla</span>
+        <svg class="tulis-nama" viewBox="0 -400 2240 540" aria-hidden="true">
+          <path class="tulis tulis-2" d={vektor.yayasan.d} pathLength="1" />
+        </svg>
+        <svg class="tulis-nama" viewBox="0 -400 2240 540" aria-hidden="true">
+          <path class="tulis tulis-3" d={vektor.basmalla.d} pathLength="1" />
+        </svg>
+      </h1>
+      <p class="lead">Satu yayasan, beberapa modul belajar. Pilih modul di bawah. Setiap modul punya materi, latihan, dan jadwal kajiannya sendiri.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-besar" href={URL_WARIS}>Buka modul Ilmu Waris</a>
+        <a class="btn btn-ghost btn-besar" href="#modul">Lihat semua modul</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="piring">
+        <svg class="bintang-besar" viewBox="-100 -100 200 200">
+          <g fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="-62" y="-62" width="124" height="124"></rect>
+            <rect x="-62" y="-62" width="124" height="124" transform="rotate(45)"></rect>
+            <circle r="62"></circle>
+            <circle r="38"></circle>
+            <circle r="14"></circle>
+            <path d="M0 -62V62M-62 0H62M-44 -44L44 44M44 -44L-44 44"></path>
+          </g>
+        </svg>
+        <span class="bulan-sabit"></span>
+      </div>
+      <span class="melayang f1" data-lapis="1.0">Waris</span>
+      <span class="melayang f3" data-lapis="0.7">Fiqih</span>
+      <span class="melayang f4" data-lapis="1.3">Kajian</span>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-isi">
+      {[0, 1].map(() => (
+        <ul>
+          {['Belajar', 'Rujukan jelas', 'Tanpa iklan', 'Tanpa data pribadi', 'Bertingkat', 'Bersama ustadz'].map((k) => <li>{k}</li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="modul">
+  <div class="container">
+    <div class="section-head">
+      <h2>Modul belajar</h2>
+      <p>Mulai dari yang sudah tersedia.</p>
+    </div>
+    <div class="grid">
+      <a class="card" href={URL_WARIS}>
+        <span class="level-no" aria-hidden="true">1</span>
+        <h3>Ilmu Waris (Faraidh)</h3>
+        <p>14 bab bertingkat, pemandu hitung waris, latihan soal, dan kalender kajian.</p>
+        <span class="badge badge-green">Tersedia</span>
+      </a>
+      <div class="card">
+        <span class="level-no" aria-hidden="true">2</span>
+        <h3>Modul berikutnya</h3>
+        <p>Topik fiqih lain sedang direncanakan tim yayasan.</p>
+        <span class="badge">Segera</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <p class="note">
+      <strong>Alat bantu belajar, bukan fatwa.</strong> Untuk urusan nyata, tanyakan kepada ustadz yang paham bidangnya.
+    </p>
+  </div>
+</section>

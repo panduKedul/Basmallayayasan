@@ -200,3 +200,11 @@ Setiap perubahan yang di-push ke `main` di GitHub otomatis membangun dan menayan
 
 ### 15.6 Pemeriksaan setelah deploy
 Buka beranda, `/materi/`, `/jadwal/`, `/kalkulator/`; hitung satu kasus contoh; cek header keamanan (`curl -I`) dan tampilan di HP 375 px.
+
+## 16. Dua situs dari satu repositori
+
+- `basmallawaris.netlify.app`: modul Ilmu Waris (mode `waris`, bawaan, tanpa variabel apa pun).
+- `yayasanbasmalla.netlify.app`: halaman induk yayasan dengan kartu modul (mode `induk`): variabel lingkungan `PUBLIC_MODUL=induk` di Site configuration > Environment variables.
+- Kedua situs memakai repo `panduKedul/Basmallayayasan` branch `main` dan `netlify.toml` yang sama; satu push membangun keduanya.
+- Mode induk hanya menerbitkan beranda (folder materi, jadwal, kalkulator, latihan dibuang saat build, lihat `web/astro.config.mjs`).
+- Alamat modul diatur di `web/src/data/situs.ts`. Modul baru: tambah situs Netlify baru, kartu di `BerandaInduk.astro`.

@@ -5,6 +5,8 @@ import AcaraKartu from '../components/Acara.astro';
 import { acara } from '../lib/jadwal';
 import { qna } from '../data/qna';
 import vektor from '../data/vektor.json';
+import BerandaInduk from '../components/BerandaInduk.astro';
+import { MODUL } from '../data/situs';
 
 const materi = await getCollection('materi');
 const tingkat = [
@@ -17,6 +19,7 @@ const terdekat = acara;
 ---
 
 <Base title="Yayasan Basmalla" aktif="beranda">
+  {MODUL === 'induk' ? <BerandaInduk /> : <>
   <section class="hero hero-baru" id="hero">
     <div class="container hero-grid">
       <div class="hero-teks">
@@ -183,6 +186,8 @@ const terdekat = acara;
       </div>
     </div>
   </section>
+
+  </>}
 
   <script>
     import '../scripts/jadwal';
