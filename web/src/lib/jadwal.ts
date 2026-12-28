@@ -30,7 +30,7 @@ const hari = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 export const labelJenis: Record<Acara['jenis'], string> = { kajian: 'Kajian', seminar: 'Seminar', kelas: 'Kelas' };
 
 export function labelBiaya(a: Pick<Acara, 'biaya'>): string {
-  return a.biaya > 0 ? `Rp${a.biaya.toLocaleString('id-ID')}` : 'Gratis';
+  return a.biaya > 0 ? 'Berbayar' : 'Gratis';
 }
 
 /** Alamat halaman pendaftaran acara (berformulir, tanpa layanan pihak ketiga). */
