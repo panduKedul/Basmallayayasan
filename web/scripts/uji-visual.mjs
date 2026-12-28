@@ -17,7 +17,7 @@ const halamanWaris = [
   ['bab-ashabah', '/materi/ashabah/'],
   ['bab-furudh', '/materi/bagian-pasti-furudh/'],
   ['kalkulator', '/kalkulator/'],
-  ['latihan', '/latihan/'],
+  ['latihan', '/materi/latihan/'],
 ];
 const halaman = mode === 'induk' ? [['beranda', '/'], ['jadwal', '/jadwal/']] : halamanWaris;
 const layar = [

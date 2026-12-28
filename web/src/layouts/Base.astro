@@ -11,7 +11,7 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
-  aktif?: 'beranda' | 'materi' | 'latihan' | 'jadwal' | 'kalkulator';
+  aktif?: 'beranda' | 'materi' | 'jadwal' | 'kalkulator';
   /** Jangan diindeks mesin pencari (halaman pendaftaran dan sejenisnya). */
   noindex?: boolean;
 }
@@ -28,8 +28,7 @@ const jsonLd = {
 };
 const navWaris = [
   { id: 'beranda', href: '/', label: 'Beranda' },
-  { id: 'materi', href: '/materi/', label: 'Materi' },
-  { id: 'latihan', href: '/latihan/', label: 'Latihan' },
+  { id: 'materi', href: '/materi/', label: 'Materi & Latihan' },
   { id: 'kalkulator', href: '/kalkulator/', label: 'Kalkulator' },
 ];
 const nav = MODUL === 'induk'

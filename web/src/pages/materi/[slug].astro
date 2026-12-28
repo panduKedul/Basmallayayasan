@@ -78,7 +78,10 @@ const namaTingkat = ['', 'Dasar', 'Ahli waris', 'Hitungan', 'Lanjut'];
           )
         }
 
-        <button class="btn btn-ghost tandai" type="button" id="tandai" data-bab={entry.id} aria-pressed="false">Tandai bab ini selesai</button>
+        <div class="actions tandai">
+          <button class="btn btn-ghost" type="button" id="tandai" data-bab={entry.id} aria-pressed="false">Tandai bab ini selesai</button>
+          <a class="btn btn-primary" href={`/materi/latihan/?bab=${entry.id}`}>Latihan soal bab ini</a>
+        </div>
 
         <div class="pager">
           {sebelum ? <a class="btn btn-ghost btn-sm" href={`/materi/${sebelum.id}/`}>Sebelumnya: {sebelum.data.judul}</a> : <span />}

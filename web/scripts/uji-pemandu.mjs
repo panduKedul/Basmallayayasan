@@ -48,15 +48,37 @@ for (const [nama, ukuran] of [['hp', { width: 375, height: 800 }], ['desktop', {
   await page.click('#tab-lengkap');
   cek(`${nama}: tab lengkap menampilkan form`, await page.locator('#form').isVisible());
 
-  // Latihan
-  await page.goto(dasar + '/latihan/', { waitUntil: 'networkidle' });
-  await page.waitForSelector('#soal-opsi button');
-  await page.locator('#soal-opsi button').first().click();
-  cek(`${nama}: umpan balik latihan`, await page.locator('.umpan').isVisible());
-  cek(`${nama}: tombol soal berikutnya`, await page.locator('#soal-lanjut').isVisible());
-  await page.click('#soal-lanjut');
-  cek(`${nama}: soal baru memiliki 4 opsi`, (await page.locator('#soal-opsi button').count()) === 4);
+  // Latihan (digabung di menu Materi)
+  await page.goto(dasar + '/materi/latihan/', { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.getElementById('mulai').disabled);
+  const jumlahBank = Number((await page.textContent('#jumlah-bank')).replace(/\D/g, ''));
+  cek(`${nama}: bank soal minimal 1500 (${jumlahBank})`, jumlahBank >= 1500);
+  await page.selectOption('#s-jumlah', '10');
+  await page.click('#mulai');
+  const urutan = [];
+  for (let i = 0; i < 10; i++) {
+    await page.waitForSelector('#k-opsi button');
+    urutan.push(await page.textContent('#k-tanya'));
+    await page.locator('#k-opsi button').first().click();
+    cek(`${nama}: umpan balik soal ${i + 1}`, await page.locator('.umpan').isVisible());
+    await page.click('#k-lanjut');
+  }
+  cek(`${nama}: 10 soal berbeda dalam satu sesi`, new Set(urutan).size === 10);
+  cek(`${nama}: ringkasan sesi tampil`, await page.locator('#hasil-sesi').isVisible());
   await page.screenshot({ path: `${keluar}/latihan-${nama}.png`, fullPage: true });
+  await page.click('#h-lagi');
+  await page.waitForSelector('#k-tanya');
+  const urutan2 = [];
+  for (let i = 0; i < 10; i++) {
+    urutan2.push(await page.textContent('#k-tanya'));
+    await page.locator('#k-opsi button').first().click();
+    await page.click('#k-lanjut');
+  }
+  cek(`${nama}: sesi kedua memakai soal baru (tidak ada yang sama dengan sesi pertama)`, urutan2.every((q) => !urutan.includes(q)));
+  await page.goto(dasar + '/materi/ashabah/', { waitUntil: 'networkidle' });
+  await page.locator('a', { hasText: 'Latihan soal bab ini' }).click();
+  await page.waitForSelector('#k-tanya');
+  cek(`${nama}: latihan per bab terfilter`, (await page.textContent('#k-meta')).includes('Ashabah'));
 
   // Kemajuan materi
   await page.goto(dasar + '/materi/ashabah/', { waitUntil: 'networkidle' });

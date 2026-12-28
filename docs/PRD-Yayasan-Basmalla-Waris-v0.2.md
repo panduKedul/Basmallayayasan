@@ -240,3 +240,9 @@ Konsekuensi teknis yang perlu diputuskan sebelum membangun:
 - **Footer**: kontak person (nama, WhatsApp, email, alamat, jam layanan), ikon media sosial, navigasi, kebijakan privasi (draf), catatan. Isi di `web/src/data/kontak.ts`.
 - **SEO**: canonical, Open Graph, Twitter Card, JSON-LD (Organization, WebSite), `sitemap.xml`, `robots.txt`, gambar pratinjau `og.png`; uji otomatis `npm run seo`. Halaman pendaftaran dan terima kasih ditandai noindex.
 - Menu "Tambah ke kalender" tidak lagi menyediakan unduhan `.ics` (Google, Apple, Outlook saja); label "Contoh, ganti dengan jadwal resmi" dihapus.
+
+## 19. Materi dan Latihan digabung (2026-12-28)
+- Menu **Materi & Latihan** (`/materi/`) dengan dua tab: Materi dan Latihan soal (`/materi/latihan/`). `/latihan/` dialihkan ke alamat baru. Tiap bab punya tombol **Latihan soal bab ini** (`?bab=<id>`).
+- **Bank soal 2.434 soal** (`web/public/data/soal.json`, dibuat oleh `npm run soal`), 10 jenis: bagian ahli waris, nominal rupiah, terhalang atau tidak, nama kasus khusus, aturan KHI (Pasal 177, 185, 193), aturan dasar, benar atau salah, harta yang dibagi, istilah, konsep. Jawaban soal hitungan dihasilkan mesin waris yang sama dengan kalkulator; soal konsep ditulis tangan dari materi dan wajib ditinjau ustadz.
+- Sesi acak: pilih tingkat (mudah, sedang, sulit), topik, dan jumlah (10, 20, 30, tanpa batas). Soal diacak per sesi, urutan jawaban diacak, soal yang belum pernah dikerjakan didahulukan (riwayat hanya di peramban). Ringkasan akhir menampilkan skor, topik yang perlu diulang, dan soal yang salah.
+- Menambah variasi: ubah generator `web/scripts/buat-soal.mjs` (benih acak tetap, hasilnya dapat diulang), lalu `npm run soal`.

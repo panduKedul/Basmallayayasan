@@ -1,0 +1,12 @@
+---
+// Tab bersama untuk halaman "Materi" dan "Latihan" (digabung dalam satu menu).
+interface Props {
+  aktif: 'materi' | 'latihan';
+}
+const { aktif } = Astro.props;
+---
+
+<div class="belajar-tab" role="tablist" aria-label="Materi dan latihan">
+  <a role="tab" href="/materi/" aria-selected={aktif === 'materi' ? 'true' : 'false'}>Materi</a>
+  <a role="tab" href="/materi/latihan/" aria-selected={aktif === 'latihan' ? 'true' : 'false'}>Latihan soal</a>
+</div>

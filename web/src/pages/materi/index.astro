@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import BelajarTab from '../../components/BelajarTab.astro';
 
 const semua = (await getCollection('materi')).sort((a, b) => a.data.urutan - b.data.urutan);
 const tingkat = [
@@ -11,17 +12,18 @@ const tingkat = [
 ];
 ---
 
-<Base title="Materi" description="Materi ilmu waris (faraidh) dari dasar sampai lanjut, lengkap dengan dalil dan rujukan." aktif="materi">
+<Base title="Materi dan Latihan Ilmu Waris" description="Materi ilmu waris (faraidh) dari dasar sampai lanjut, lengkap dengan dalil dan rujukan." aktif="materi">
   <section>
     <div class="container">
-      <h1>Materi waris</h1>
+      <h1>Materi dan latihan</h1>
+      <BelajarTab aktif="materi" />
       <p class="lead small">Empat tingkat dengan satu urutan belajar. Setiap bab memuat dalil, contoh, dan rujukan.</p>
       <p class="note"><strong>Status:</strong> seluruh bab masih draf dan menunggu tinjauan ustadz. Perbedaan pendapat ditandai di tiap bab.</p>
       <div class="progres-materi" id="progres-total" data-total={semua.length}>
         <div class="wz-progress" aria-hidden="true"><div class="wz-bar" id="progres-bar"></div></div>
         <span class="small" id="progres-teks">0 dari {semua.length} bab selesai</span>
       </div>
-      <p class="small">Bingung mulai dari mana? Mulai dari bab pertama di Tingkat 1, lalu coba <a href="/latihan/">latihan soal</a> dan <a href="/kalkulator/">pemandu kalkulator</a>.</p>
+      <p class="small">Bingung mulai dari mana? Mulai dari bab pertama di Tingkat 1, lalu coba <a href="/materi/latihan/">latihan soal</a> dan <a href="/kalkulator/">pemandu kalkulator</a>.</p>
       {
         tingkat.map((t) => (
           <div id={`tingkat-${t.n}`}>

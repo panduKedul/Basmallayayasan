@@ -412,3 +412,88 @@ select[aria-invalid='true'] {
     overflow-y: auto;
   }
 }
+
+/* Tab Materi | Latihan */
+.belajar-tab {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  margin: 0.5rem 0 1.25rem;
+  background: var(--green-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.belajar-tab a {
+  padding: 0.55rem 1.3rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.belajar-tab a[aria-selected='true'] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Sesi latihan */
+.latihan-lebar {
+  max-width: 52rem;
+}
+
+.setup-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .setup-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kuis-atas {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.tanya {
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.skor-besar {
+  font-size: 1.4rem;
+}
+
+.tinjau {
+  border-top: 1px dashed var(--line);
+  padding-top: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.opsi button {
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 0.85rem 1rem;
+}
+
+#k-opsi {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  #k-opsi:has(button:nth-child(2):last-child) {
+    grid-template-columns: 1fr 1fr;
+  }
+}

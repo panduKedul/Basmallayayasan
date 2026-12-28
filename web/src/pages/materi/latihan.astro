@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BelajarTab from '../../components/BelajarTab.astro';
+
+const bab = (await getCollection('materi')).sort((a, b) => a.data.urutan - b.data.urutan).map((m) => ({ id: m.id, judul: m.data.judul }));
+---
+
+<Base
+  title="Latihan Soal Waris Acak"
+  description="Ribuan soal latihan ilmu waris yang diacak setiap sesi: bagian ahli waris, nominal, terhalang atau tidak, kasus khusus, dan konsep, lengkap dengan penjelasan."
+  aktif="materi"
+>
+  <section>
+    <div class="container latihan-lebar">
+      <h1>Materi dan latihan</h1>
+      <BelajarTab aktif="latihan" />
+
+      <div id="setup" class="soal-kartu">
+        <h2>Latihan soal acak</h2>
+        <p class="small">
+          <strong id="jumlah-bank">Ribuan</strong> soal tersedia. Setiap sesi memilih soal acak, jadi urutan dan isinya selalu berbeda. Soal yang belum pernah
+          Anda kerjakan didahulukan.
+        </p>
+        <div class="setup-grid">
+          <div class="field">
+            <label for="s-tingkat">Tingkat kesulitan</label>
+            <select id="s-tingkat">
+              <option value="0">Semua tingkat</option>
+              <option value="1">Mudah</option>
+              <option value="2">Sedang</option>
+              <option value="3">Sulit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="s-bab">Topik</label>
+            <select id="s-bab">
+              <option value="">Semua topik (acak)</option>
+              {bab.map((b) => <option value={b.id}>{b.judul}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="s-jumlah">Jumlah soal per sesi</label>
+            <select id="s-jumlah">
+              <option value="10">10 soal</option>
+              <option value="20">20 soal</option>
+              <option value="30">30 soal</option>
+              <option value="0">Tanpa batas</option>
+            </select>
+          </div>
+        </div>
+        <p class="small" id="s-info" aria-live="polite"></p>
+        <div class="actions">
+          <button class="btn btn-primary btn-besar" type="button" id="mulai" disabled>Mulai latihan</button>
+        </div>
+        <p class="small" id="riwayat"></p>
+      </div>
+
+      <div id="kuis" class="soal-kartu" hidden>
+        <div class="kuis-atas">
+          <span id="k-posisi" aria-live="polite"></span>
+          <span id="k-skor"></span>
+        </div>
+        <div class="wz-progress" aria-hidden="true"><div class="wz-bar" id="k-bar"></div></div>
+        <p class="small" id="k-meta"></p>
+        <p class="tanya" id="k-tanya"></p>
+        <div class="opsi" id="k-opsi"></div>
+        <div id="k-umpan" aria-live="polite"></div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="k-lanjut" hidden>Soal berikutnya</button>
+          <button class="btn btn-ghost" type="button" id="k-selesai">Akhiri sesi</button>
+        </div>
+      </div>
+
+      <div id="hasil-sesi" class="soal-kartu" hidden>
+        <h2>Sesi selesai</h2>
+        <p class="skor-besar"><strong id="h-benar">0</strong> dari <strong id="h-total">0</strong> benar (<span id="h-persen">0</span>%)</p>
+        <p id="h-pesan"></p>
+        <div id="h-lemah"></div>
+        <details class="more" id="h-salah-wrap" hidden>
+          <summary>Tinjau soal yang salah</summary>
+          <div id="h-salah"></div>
+        </details>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="h-lagi">Latihan lagi (soal baru)</button>
+          <button class="btn btn-ghost" type="button" id="h-ubah">Ubah pengaturan</button>
+        </div>
+      </div>
+
+      <p class="note note-gap">
+        Jawaban soal hitungan dihasilkan oleh mesin yang sama dengan <a href="/kalkulator/">kalkulator</a>. Soal konsep ditulis dari materi dan masih
+        menunggu tinjauan ustadz. Belum paham? Baca <a href="/materi/">materinya</a> dulu.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    import '../../scripts/sesi-latihan';
+  </script>
+</Base>
